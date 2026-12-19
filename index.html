@@ -1041,7 +1041,7 @@ body { margin: 0; }
 .account-dialog{width:min(100%,460px);max-height:90vh;overflow:auto;background:#fffdf8;color:#1d2a5a;border:2px solid #1d2a5a;border-radius:18px 8px 16px 8px;padding:clamp(22px,5vw,34px);box-shadow:8px 8px 0 #b89555;font-family:var(--font-body,Arial,sans-serif)}
 .account-dialog h2{font:700 30px/1.1 Georgia,serif;color:#1d2a5a;margin:0 0 8px}.account-dialog .account-sub{font-size:13px;line-height:1.65;color:#56627b;margin:0 0 20px}
 .account-dialog label{display:block;font-size:12px;font-weight:700;margin:13px 0 6px;color:#1d2a5a}.account-dialog input{width:100%;padding:12px 13px;border:1.5px solid #aab2c5;border-radius:9px;background:#fff;color:#1d2a5a;font:14px Arial,sans-serif}.account-dialog input:focus{outline:3px solid rgba(0,90,148,.17);border-color:#005a94}
-.account-submit,.account-close,.account-edit{border:2px solid #1d2a5a;padding:11px 15px;border-radius:8px;font-weight:800;font-size:12px;cursor:pointer}.account-submit{width:100%;margin-top:18px;background:#1d2a5a;color:white}.account-submit:disabled{opacity:.55;cursor:wait}.account-close,.account-edit{background:transparent;color:#1d2a5a}.account-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.account-status{font-size:12px;line-height:1.5;margin-top:12px;color:#9b2525;min-height:18px}.account-status.good{color:#166534}.account-detail{padding:12px 13px;margin-top:9px;border:1px dashed #b89555;border-radius:9px;background:#fff9e9;overflow-wrap:anywhere}.account-detail strong{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8b6b34;margin-bottom:4px}.account-detail span{font-size:14px;font-weight:600}
+.account-submit,.account-close,.account-edit,.account-admin-btn{border:2px solid #1d2a5a;padding:11px 15px;border-radius:8px;font-weight:800;font-size:12px;cursor:pointer}.account-submit{width:100%;margin-top:18px;background:#1d2a5a;color:white}.account-submit:disabled{opacity:.55;cursor:wait}.account-close,.account-edit{background:transparent;color:#1d2a5a}.account-admin-btn{background:#0f766e;border-color:#0f766e;color:#fff}.account-admin-btn:hover{background:#115e59;border-color:#115e59}.account-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.account-status{font-size:12px;line-height:1.5;margin-top:12px;color:#9b2525;min-height:18px}.account-status.good{color:#166534}.account-detail{padding:12px 13px;margin-top:9px;border:1px dashed #b89555;border-radius:9px;background:#fff9e9;overflow-wrap:anywhere}.account-detail strong{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8b6b34;margin-bottom:4px}.account-detail span{font-size:14px;font-weight:600}
 .account-privacy{font-size:10px;line-height:1.55;color:#687386;margin-top:13px}.account-hidden{display:none!important}
 @media(max-width:560px){.account-bar{top:8px;right:8px;gap:5px}.account-profile,.account-info-btn{font-size:10px;padding:7px 9px;max-width:40vw}.account-dialog{padding:22px}}
 
@@ -1932,11 +1932,16 @@ body { margin: 0; }
   <section class="account-dialog">
     <div class="eyebrow" style="margin-bottom:10px">Your visitor profile</div>
     <h2 id="accountInfoTitle">Account Information</h2>
-    <p class="account-sub">These are the details you submitted for this website.</p>
+    <p class="account-sub">These are the details you submitted for this website, plus your current role and admin options.</p>
     <div class="account-detail"><strong>Profile Name</strong><span id="savedProfileName">—</span></div>
     <div class="account-detail"><strong>Phone Number</strong><span id="savedProfilePhone">—</span></div>
+    <div class="account-detail"><strong>Account Role</strong><span id="savedAccountRole">Visitor (Standard Access)</span></div>
+    <div class="account-detail account-hidden" id="savedAdminPermsRow"><strong>Admin Permissions</strong><span id="savedAdminPermsText">—</span></div>
+    <div class="account-status" id="accountAdminStatus" role="status" aria-live="polite"></div>
     <div class="account-actions">
       <button class="account-edit" id="editAccountBtn" type="button">Edit Information</button>
+      <button class="account-admin-btn" id="loginAsAdminBtn" type="button">Login as Admin</button>
+      <button class="account-edit account-hidden" id="manageAdminsBtn" type="button">Add / Edit Admins</button>
       <button class="account-close" id="closeAccountInfo" type="button">Close</button>
     </div>
     <p class="account-privacy">This profile is stored in this browser only. Clearing browser data or using another device may remove or hide it.</p>
@@ -8506,15 +8511,79 @@ window.setTimeout(function(){
     document.getElementById('profileInitial').textContent=(name.charAt(0)||'?').toUpperCase();
     document.getElementById('accountInfoBtn').textContent='Account Information';
     document.getElementById('savedProfileName').textContent=name;
-    document.getElementById('savedProfilePhone').textContent=String(profile.phone||'');
+    document.getElementById('savedProfilePhone').textContent=String(profile.phone||'—');
     bar.classList.add('visible');
   }
   function showGuestBar(){
     document.getElementById('profileNameLabel').textContent='Guest';
     document.getElementById('profileInitial').textContent='G';
-    document.getElementById('accountInfoBtn').textContent='Sign In';
+    document.getElementById('accountInfoBtn').textContent='Account Information';
+    document.getElementById('savedProfileName').textContent='Guest';
+    document.getElementById('savedProfilePhone').textContent='Not entered yet';
     bar.classList.add('visible');
   }
+
+  let studioAccountContext={
+    isSignedIn:false,
+    isAdmin:false,
+    isSuperAdmin:false,
+    label:'Visitor',
+    email:'',
+    permissions:{
+      canViewUsers:false,
+      canViewQuizProgress:false,
+      canExportCsv:false,
+      canAddAdmins:false,
+      canEditPermissions:false
+    }
+  };
+
+  function renderAdminContextInOverlay(){
+    const roleEl=document.getElementById('savedAccountRole');
+    const permsRow=document.getElementById('savedAdminPermsRow');
+    const permsText=document.getElementById('savedAdminPermsText');
+    const adminBtn=document.getElementById('loginAsAdminBtn');
+    const manageBtn=document.getElementById('manageAdminsBtn');
+    if(!roleEl||!adminBtn)return;
+
+    if(studioAccountContext.isAdmin){
+      const roleTitle=studioAccountContext.isSuperAdmin
+        ? 'Primary Super Admin'
+        : (studioAccountContext.label||'Admin');
+      roleEl.textContent=roleTitle+(studioAccountContext.email?' ('+studioAccountContext.email+')':'');
+      adminBtn.textContent='Open Admin Dashboard';
+
+      const permList=[];
+      const p=studioAccountContext.permissions||{};
+      if(p.canViewUsers)permList.push('View Users');
+      if(p.canViewQuizProgress)permList.push('View Quiz Progress');
+      if(p.canExportCsv)permList.push('Export CSV');
+      if(p.canAddAdmins)permList.push('Add Admins');
+      if(p.canEditPermissions)permList.push('Edit Permissions');
+      if(permsRow&&permsText){
+        permsText.textContent=permList.length?permList.join(' · '):'Limited admin view';
+        permsRow.classList.remove('account-hidden');
+      }
+      if(manageBtn){
+        if(p.canAddAdmins||p.canEditPermissions){
+          manageBtn.classList.remove('account-hidden');
+        } else {
+          manageBtn.classList.add('account-hidden');
+        }
+      }
+    } else if(studioAccountContext.isSignedIn){
+      roleEl.textContent='Signed-in Learner'+(studioAccountContext.email?' ('+studioAccountContext.email+')':'');
+      adminBtn.textContent='Login as Admin';
+      if(permsRow)permsRow.classList.add('account-hidden');
+      if(manageBtn)manageBtn.classList.add('account-hidden');
+    } else {
+      roleEl.textContent='Visitor (Standard Access)';
+      adminBtn.textContent='Login as Admin';
+      if(permsRow)permsRow.classList.add('account-hidden');
+      if(manageBtn)manageBtn.classList.add('account-hidden');
+    }
+  }
+
   function openOverlay(node){node.classList.add('open');}
   function closeOverlay(node){node.classList.remove('open');}
   function askForDetails(profile){
@@ -8533,14 +8602,84 @@ window.setTimeout(function(){
   if(existing && existing.name && existing.phone){showProfile(existing);}
   else if(window.self===window.top) {askForDetails(null);}
   else {showGuestBar();}
+  renderAdminContextInOverlay();
 
   function handleAccountBarClick(){
     const profile=readProfile();
-    if(profile && profile.name){showProfile(profile);openOverlay(accountInfoOverlay);}
-    else {askForDetails(null);}
+    if(profile && profile.name){showProfile(profile);}
+    else {showGuestBar();}
+    renderAdminContextInOverlay();
+    const adminStatus=document.getElementById('accountAdminStatus');
+    if(adminStatus){adminStatus.textContent='';adminStatus.className='account-status';}
+    openOverlay(accountInfoOverlay);
   }
   document.getElementById('accountInfoBtn').addEventListener('click',handleAccountBarClick);
   document.getElementById('profileNameBtn').addEventListener('click',handleAccountBarClick);
+
+  const loginAsAdminBtn=document.getElementById('loginAsAdminBtn');
+  if(loginAsAdminBtn){
+    loginAsAdminBtn.addEventListener('click',()=>{
+      const adminStatus=document.getElementById('accountAdminStatus');
+      if(window.parent && window.parent!==window){
+        if(studioAccountContext.isAdmin){
+          closeOverlay(accountInfoOverlay);
+          window.parent.postMessage({type:'EPHREM_OPEN_ADMIN_TAB',section:'participants'},'*');
+        } else {
+          if(adminStatus){
+            adminStatus.textContent='Opening Google Admin Sign-In…';
+            adminStatus.className='account-status good';
+          }
+          window.parent.postMessage({type:'EPHREM_REQUEST_ADMIN_LOGIN'},'*');
+        }
+      } else if(adminStatus){
+        adminStatus.textContent='Admin sign-in requires Ephrem HTML Studio with verified Google authentication.';
+        adminStatus.className='account-status';
+      }
+    });
+  }
+
+  const manageAdminsBtn=document.getElementById('manageAdminsBtn');
+  if(manageAdminsBtn){
+    manageAdminsBtn.addEventListener('click',()=>{
+      if(window.parent && window.parent!==window){
+        closeOverlay(accountInfoOverlay);
+        window.parent.postMessage({type:'EPHREM_OPEN_ADMIN_TAB',section:'admins'},'*');
+      }
+    });
+  }
+
+  window.addEventListener('message',function(ev){
+    if(!ev||!ev.data)return;
+    if(ev.data.type==='EPHREM_SYNC_ACCOUNT_CONTEXT'){
+      const ctx=ev.data;
+      studioAccountContext={
+        isSignedIn:Boolean(ctx.isSignedIn),
+        isAdmin:Boolean(ctx.isAdmin),
+        isSuperAdmin:Boolean(ctx.isSuperAdmin),
+        label:typeof ctx.label==='string'?ctx.label:'Visitor',
+        email:typeof ctx.email==='string'?ctx.email:'',
+        permissions:ctx.permissions||studioAccountContext.permissions
+      };
+      if(ctx.name||ctx.phone){
+        const merged={
+          name:ctx.name||(readProfile()&&readProfile().name)||'Visitor',
+          phone:ctx.phone||(readProfile()&&readProfile().phone)||''
+        };
+        if(merged.name&&merged.name!=='Visitor'){
+          writeProfile({name:merged.name,phone:merged.phone,submittedAt:new Date().toISOString()});
+          showProfile(merged);
+        }
+      }
+      renderAdminContextInOverlay();
+    }
+  });
+
+  try {
+    if(window.parent && window.parent!==window){
+      window.parent.postMessage({type:'EPHREM_ACCOUNT_READY'},'*');
+    }
+  } catch(e){}
+
   const skipBtn=document.getElementById('registrationSkipBtn');
   if(skipBtn){
     skipBtn.addEventListener('click',()=>{
@@ -8591,6 +8730,12 @@ window.setTimeout(function(){
     // or when browser storage is restricted (for example, some file:// contexts).
     const storageMode=writeProfile(profile);
     showProfile(profile);
+
+    try {
+      if(window.parent && window.parent!==window){
+        window.parent.postMessage({type:'EPHREM_VISITOR_PROFILE_SAVED',name:name,phone:phone},'*');
+      }
+    } catch(e){}
 
     let remoteSent=false;
     let remoteMessage='';
