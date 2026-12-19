@@ -1043,7 +1043,9 @@ body { margin: 0; }
 .account-dialog label{display:block;font-size:12px;font-weight:700;margin:13px 0 6px;color:#1d2a5a}.account-dialog input{width:100%;padding:12px 13px;border:1.5px solid #aab2c5;border-radius:9px;background:#fff;color:#1d2a5a;font:14px Arial,sans-serif}.account-dialog input:focus{outline:3px solid rgba(0,90,148,.17);border-color:#005a94}
 .account-submit,.account-close,.account-edit,.account-admin-btn{border:2px solid #1d2a5a;padding:11px 15px;border-radius:8px;font-weight:800;font-size:12px;cursor:pointer}.account-submit{width:100%;margin-top:18px;background:#1d2a5a;color:white}.account-submit:disabled{opacity:.55;cursor:wait}.account-close,.account-edit{background:transparent;color:#1d2a5a}.account-admin-btn{background:#0f766e;border-color:#0f766e;color:#fff}.account-admin-btn:hover{background:#115e59;border-color:#115e59}.account-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.account-status{font-size:12px;line-height:1.5;margin-top:12px;color:#9b2525;min-height:18px}.account-status.good{color:#166534}.account-detail{padding:12px 13px;margin-top:9px;border:1px dashed #b89555;border-radius:9px;background:#fff9e9;overflow-wrap:anywhere}.account-detail strong{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8b6b34;margin-bottom:4px}.account-detail span{font-size:14px;font-weight:600}
 .account-privacy{font-size:10px;line-height:1.55;color:#687386;margin-top:13px}.account-hidden{display:none!important}
-@media(max-width:560px){.account-bar{top:8px;right:8px;gap:5px}.account-profile,.account-info-btn{font-size:10px;padding:7px 9px;max-width:40vw}.account-dialog{padding:22px}}
+@media(max-width:560px){.account-bar{top:8px;right:8px;gap:5px}.account-profile,.account-info-btn,.account-logout-btn{font-size:10px;padding:7px 9px;max-width:40vw}.account-dialog{padding:22px}}
+.account-logout-btn{border:2px solid #b91c1c;background:#fff5f5;color:#b91c1c;padding:8px 12px;border-radius:var(--sketch-radius-pill,999px);font:700 12px var(--font-label,Arial,sans-serif);box-shadow:3px 3px 0 #7f1d1d;cursor:pointer;white-space:nowrap}
+.account-logout-btn:hover{background:#fee2e2;transform:translate(-1px,-1px);box-shadow:4px 4px 0 #7f1d1d}
 .account-signout-btn{border:1.5px solid #b91c1c;background:transparent;color:#b91c1c;padding:11px 14px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer}
 .account-signout-btn:hover{background:rgba(185,28,28,.08)}
 .adm-overlay{position:fixed;inset:0;z-index:10100;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(11,13,16,.76);backdrop-filter:blur(6px)}
@@ -1569,13 +1571,22 @@ html[data-theme="dark"] .account-signout-btn{border-color:#f87171;color:#fca5a5}
 
   /* Account buttons & modal */
   .account-profile,
-  .account-info-btn {
+  .account-info-btn,
+  .account-logout-btn {
     border: 1px solid #E2E5E9 !important;
     background: #FFFFFF !important;
     color: #111315 !important;
     border-radius: 8px !important;
     box-shadow: 0 1px 3px rgba(17, 19, 21, 0.06) !important;
     font-family: 'Manrope', system-ui, sans-serif !important;
+  }
+  .account-logout-btn {
+    color: #B91C1C !important;
+    border-color: #FECACA !important;
+  }
+  .account-logout-btn:hover {
+    background: #FEF2F2 !important;
+    border-color: #DC2626 !important;
   }
   .account-dialog {
     background: #FFFFFF !important;
@@ -1951,6 +1962,15 @@ html[data-theme="dark"] .account-signout-btn{border-color:#f87171;color:#fca5a5}
     color: #F3F4F6 !important;
     border-color: #303642 !important;
   }
+  html[data-theme="dark"] .account-logout-btn {
+    background: #2A1215 !important;
+    color: #FCA5A5 !important;
+    border-color: #7F1D1D !important;
+  }
+  html[data-theme="dark"] .account-logout-btn:hover {
+    background: #3B171B !important;
+    border-color: #EF4444 !important;
+  }
   html[data-theme="dark"] .account-dialog {
     background: #13161B !important;
     color: #F3F4F6 !important;
@@ -2001,6 +2021,7 @@ html[data-theme="dark"] .account-signout-btn{border-color:#f87171;color:#fca5a5}
 <div class="account-bar" id="accountBar" aria-label="Visitor account">
   <button class="account-profile" id="profileNameBtn" type="button" aria-label="Visitor profile"><span class="avatar" id="profileInitial">?</span><span id="profileNameLabel">Visitor</span></button>
   <button class="account-info-btn" id="accountInfoBtn" type="button">Account Information</button>
+  <button class="account-logout-btn account-hidden" id="accountBarLogoutBtn" type="button">Log Out</button>
 </div>
 <div class="account-overlay" id="registrationOverlay" role="dialog" aria-modal="true" aria-labelledby="registrationTitle">
   <section class="account-dialog">
@@ -2033,7 +2054,7 @@ html[data-theme="dark"] .account-signout-btn{border-color:#f87171;color:#fca5a5}
       <button class="account-edit" id="editAccountBtn" type="button">Edit Information</button>
       <button class="account-admin-btn" id="loginAsAdminBtn" type="button">Login as Admin</button>
       <button class="account-edit account-hidden" id="manageAdminsBtn" type="button">Add / Edit Admins</button>
-      <button class="account-signout-btn account-hidden" id="adminSignOutBtn" type="button">Sign Out</button>
+      <button class="account-signout-btn account-hidden" id="adminSignOutBtn" type="button">Log Out</button>
       <button class="account-close" id="closeAccountInfo" type="button">Close</button>
     </div>
     <p class="account-privacy">This profile is stored in this browser only. When signed in with Google on this website, your study profile and quiz scores also sync securely to the cloud database.</p>
@@ -2050,7 +2071,7 @@ html[data-theme="dark"] .account-signout-btn{border-color:#f87171;color:#fca5a5}
       </div>
       <div class="adm-header-actions">
         <button class="adm-btn" id="admRefreshBtn" type="button">Refresh</button>
-        <button class="adm-btn adm-btn-danger" id="admSignOutBtn" type="button">Sign Out</button>
+        <button class="adm-btn adm-btn-danger" id="admSignOutBtn" type="button">Log Out</button>
         <button class="adm-btn" id="admCloseBtn" type="button">Close</button>
       </div>
     </header>
@@ -8690,6 +8711,8 @@ window.setTimeout(function(){
     document.getElementById('accountInfoBtn').textContent='Account Information';
     document.getElementById('savedProfileName').textContent=name;
     document.getElementById('savedProfilePhone').textContent=String(profile.phone||'—');
+    const barLogout=document.getElementById('accountBarLogoutBtn');
+    if(barLogout && name!=='Guest') barLogout.classList.remove('account-hidden');
     bar.classList.add('visible');
   }
   function showGuestBar(){
@@ -8781,12 +8804,39 @@ window.setTimeout(function(){
       if(permsRow)permsRow.classList.add('account-hidden');
       if(manageBtn)manageBtn.classList.add('account-hidden');
     }
+    const localProfile=readProfile();
+    const hasLocalProfile=Boolean(localProfile && localProfile.name && localProfile.name!=='Guest');
+    const canLogOut=Boolean(ctx.isSignedIn || hasLocalProfile);
     if(signOutBtn){
-      if(!hasStudioParent && ctx.isSignedIn){
-        signOutBtn.classList.remove('account-hidden');
-      } else {
-        signOutBtn.classList.add('account-hidden');
-      }
+      signOutBtn.textContent=ctx.isSignedIn ? 'Log Out' : 'Log Out Visitor';
+      signOutBtn.classList.toggle('account-hidden', !canLogOut);
+    }
+    const barLogoutBtn=document.getElementById('accountBarLogoutBtn');
+    if(barLogoutBtn){
+      barLogoutBtn.classList.toggle('account-hidden', !canLogOut);
+    }
+  }
+
+  function clearLocalProfile(){
+    memoryProfile=null;
+    try { window.localStorage.removeItem(STORE_KEY); } catch(err) {}
+    try { window.sessionStorage.removeItem(STORE_KEY); } catch(err) {}
+  }
+
+  async function performFullLogOut(){
+    const ctx=activeAccountContext();
+    clearLocalProfile();
+    showGuestBar();
+    if(hasStudioParent && window.parent && window.parent!==window && ctx.isSignedIn){
+      window.parent.postMessage({type:'EPHREM_REQUEST_SIGN_OUT'},'*');
+    } else if(window.ephremStandaloneAuth && typeof window.ephremStandaloneAuth.signOut==='function'){
+      await window.ephremStandaloneAuth.signOut();
+    }
+    renderAdminContextInOverlay();
+    const adminStatus=document.getElementById('accountAdminStatus');
+    if(adminStatus){
+      adminStatus.textContent='You have been logged out.';
+      adminStatus.className='account-status good';
     }
   }
 
@@ -8912,11 +8962,11 @@ window.setTimeout(function(){
 
   const adminSignOutBtn=document.getElementById('adminSignOutBtn');
   if(adminSignOutBtn){
-    adminSignOutBtn.addEventListener('click',async ()=>{
-      if(window.ephremStandaloneAuth){
-        await window.ephremStandaloneAuth.signOut();
-      }
-    });
+    adminSignOutBtn.addEventListener('click',performFullLogOut);
+  }
+  const accountBarLogoutBtn=document.getElementById('accountBarLogoutBtn');
+  if(accountBarLogoutBtn){
+    accountBarLogoutBtn.addEventListener('click',performFullLogOut);
   }
 
   window.addEventListener('message',function(ev){
@@ -9979,7 +10029,7 @@ async function handleStandaloneSignIn() {
       window.ephremAccountUI.setAdminStatus(
         'Signed in as ' +
           (user.email || 'your Google account') +
-          '. Your quiz progress now syncs to the cloud, but this email does not have Admin access yet. Sign out to switch to an authorized admin email.',
+          '. Your quiz progress now syncs to the cloud, but this email does not have Admin access yet. Click Log Out to switch to an authorized admin email.',
         false
       );
     }
@@ -10009,7 +10059,7 @@ async function handleStandaloneSignOut() {
   closeAdminConsole();
   if (window.ephremAccountUI) {
     window.ephremAccountUI.setStandaloneContext(currentAccess);
-    window.ephremAccountUI.setAdminStatus('Signed out.', true);
+    window.ephremAccountUI.setAdminStatus('You have been logged out.', true);
   }
 }
 
