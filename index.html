@@ -1142,6 +1142,26 @@ html[data-theme="dark"] .adm-status-tag.disabled{background:#2a1215;border-color
 html[data-theme="dark"] .adm-status-tag.super{background:#1e1b4b;border-color:#3730a3;color:#c7d2fe}
 html[data-theme="dark"] .account-signout-btn{border-color:#f87171;color:#fca5a5}
 @media(max-width:720px){.adm-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.adm-courses,.adm-form-grid,.adm-perms-grid{grid-template-columns:1fr}.adm-card-score{text-align:left}}
+.adm-qa-card{border:1px solid #e2e5e9;border-radius:10px;padding:14px 16px;background:#ffffff}
+.adm-qa-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.adm-qa-title{font:700 14px/1.3 'Manrope',system-ui,sans-serif;color:#111315}
+.adm-qa-meta{font:600 11px 'IBM Plex Mono',ui-monospace,monospace;color:#0f766e}
+.adm-qa-bars{display:grid;gap:6px;margin-bottom:12px}
+.adm-qa-bar-row{display:grid;grid-template-columns:22px 1fr 78px;align-items:center;gap:8px;font:600 11px 'IBM Plex Mono',ui-monospace,monospace;color:#374151}
+.adm-qa-track{height:8px;border-radius:999px;background:#eef0f3;overflow:hidden}
+.adm-qa-fill{height:100%;background:#0f766e;border-radius:999px}
+.adm-qa-learners{display:flex;flex-direction:column;gap:5px;border-top:1px dashed #d1d5db;padding-top:10px}
+.adm-qa-learner{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:#374151;flex-wrap:wrap}
+.adm-qa-learner strong{color:#111315}
+.adm-qa-choice{font:700 11px 'IBM Plex Mono',ui-monospace,monospace;padding:2px 8px;border-radius:6px;border:1px solid #99f6e4;background:#f0fdf9;color:#0f766e}
+html[data-theme="dark"] .adm-qa-card{background:#191d24;border-color:#303642}
+html[data-theme="dark"] .adm-qa-title,html[data-theme="dark"] .adm-qa-learner strong{color:#f3f4f6}
+html[data-theme="dark"] .adm-qa-meta{color:#2dd4bf}
+html[data-theme="dark"] .adm-qa-bar-row,html[data-theme="dark"] .adm-qa-learner{color:#cbd5e1}
+html[data-theme="dark"] .adm-qa-track{background:#242933}
+html[data-theme="dark"] .adm-qa-fill{background:#14b8a6}
+html[data-theme="dark"] .adm-qa-learners{border-top-color:#303642}
+html[data-theme="dark"] .adm-qa-choice{background:#042f2e;border-color:#115e59;color:#5eead4}
 
 
 
@@ -2109,6 +2129,7 @@ html[data-theme="dark"] .account-signout-btn{border-color:#f87171;color:#fca5a5}
     </header>
     <nav class="adm-tabs" aria-label="Admin sections">
       <button class="adm-tab active" id="admTabParticipants" type="button">Participants &amp; Progress</button>
+      <button class="adm-tab account-hidden" id="admTabAllQa" type="button">All Questions &amp; Answers</button>
       <button class="adm-tab account-hidden" id="admTabAdmins" type="button">Admins &amp; Permissions</button>
     </nav>
     <div class="adm-body">
@@ -2129,13 +2150,29 @@ html[data-theme="dark"] .account-signout-btn{border-color:#f87171;color:#fca5a5}
             <button class="adm-filter-btn" type="button" data-adm-filter="active">Active Quiz</button>
             <button class="adm-filter-btn" type="button" data-adm-filter="research">Research Study</button>
           </div>
+          <button class="adm-btn account-hidden" id="admExpandAllBtn" type="button">Expand All Answers</button>
           <button class="adm-btn adm-btn-primary account-hidden" id="admExportCsvBtn" type="button">Export CSV</button>
         </div>
         <div class="adm-list" id="admParticipantsList"></div>
         <div id="admGuestsWrapper" class="account-hidden" style="margin-top:18px">
-          <h3 style="font:700 15px/1.3 'Fraunces',Georgia,serif;margin:0 0 8px;color:inherit">Guest Popup Submissions (Not Signed In)</h3>
+          <h3 style="font:700 15px/1.3 'Fraunces',Georgia,serif;margin:0 0 8px;color:inherit">Guest Visitors (Not Signed In)</h3>
           <div class="adm-list" id="admGuestsList"></div>
         </div>
+      </div>
+
+      <!-- All Questions & Answers Section -->
+      <div id="admSectionAllQa" class="account-hidden">
+        <div class="adm-toolbar">
+          <input class="adm-search" id="admAllQaSearch" type="search" placeholder="Search by question number (e.g. Q12) or learner name…" aria-label="Search questions and answers">
+          <div class="adm-filter-group" role="group" aria-label="Filter by course">
+            <button class="adm-filter-btn active" type="button" data-qa-course="all">All Courses</button>
+            <button class="adm-filter-btn" type="button" data-qa-course="logic">Logic</button>
+            <button class="adm-filter-btn" type="button" data-qa-course="entrepreneurship">Entrepreneurship</button>
+            <button class="adm-filter-btn" type="button" data-qa-course="psychology">Psychology</button>
+          </div>
+        </div>
+        <div class="adm-card-meta" id="admAllQaSummary" style="margin-bottom:10px"></div>
+        <div class="adm-list" id="admAllQaList"></div>
       </div>
 
       <!-- Admins & Permissions Section -->
@@ -2173,6 +2210,102 @@ html[data-theme="dark"] .account-signout-btn{border-color:#f87171;color:#fca5a5}
       </div>
     </div>
   </section>
+</div><div class="adm-overlay" id="adminConsoleOverlay-opt3" role="dialog" aria-modal="true" aria-labelledby="admConsoleTitle" data-ephrem-option="3">
+  <section class="adm-shell">
+    <header class="adm-header">
+      <div class="adm-title-group">
+        <h2 id="admConsoleTitle-opt3">Psychology</h2>
+        <p class="adm-subtitle" id="admConsoleSubtitle-opt3">Explore foundational schools, sensation, perception, learning, memory, motivation, personality, and disorders.</p>
+      </div>
+      <div class="adm-header-actions">
+        <button class="adm-btn" id="admRefreshBtn-opt3" type="button">Refresh</button>
+        <button class="adm-btn adm-btn-danger" id="admSignOutBtn-opt3" type="button">Log Out</button>
+        <button class="adm-btn" id="admCloseBtn-opt3" type="button">Close</button>
+      </div>
+    </header>
+    <nav class="adm-tabs" aria-label="Admin sections">
+      <button class="adm-tab active" id="admTabParticipants-opt3" type="button">Participants &amp; Progress</button>
+      <button class="adm-tab account-hidden" id="admTabAllQa-opt3" type="button">All Questions &amp; Answers</button>
+      <button class="adm-tab account-hidden" id="admTabAdmins-opt3" type="button">Admins &amp; Permissions</button>
+    </nav>
+    <div class="adm-body">
+      <div class="adm-banner account-hidden" id="admBanner-opt3" role="status" aria-live="polite"></div>
+
+      <!-- Participants & Progress Section -->
+      <div id="admSectionParticipants-opt3">
+        <div class="adm-stats">
+          <div class="adm-stat"><div class="adm-stat-label">Participants</div><div class="adm-stat-value" id="admStatTotal-opt3">0</div></div>
+          <div class="adm-stat"><div class="adm-stat-label">Research Opt-In</div><div class="adm-stat-value" id="admStatOptIn-opt3">0</div></div>
+          <div class="adm-stat"><div class="adm-stat-label">Questions Answered</div><div class="adm-stat-value" id="admStatAnswered-opt3">0</div></div>
+          <div class="adm-stat"><div class="adm-stat-label">Avg Overall Score</div><div class="adm-stat-value" id="admStatAvg-opt3">0%</div></div>
+        </div>
+        <div class="adm-toolbar">
+          <input class="adm-search" id="admSearchInput-opt3" type="search" placeholder="Search by name, phone number, or email…" aria-label="Search participants">
+          <div class="adm-filter-group" role="group" aria-label="Filter participants">
+            <button class="adm-filter-btn active" type="button" data-adm-filter="all">All</button>
+            <button class="adm-filter-btn" type="button" data-adm-filter="active">Active Quiz</button>
+            <button class="adm-filter-btn" type="button" data-adm-filter="research">Research Study</button>
+          </div>
+          <button class="adm-btn account-hidden" id="admExpandAllBtn-opt3" type="button">Expand All Answers</button>
+          <button class="adm-btn adm-btn-primary account-hidden" id="admExportCsvBtn-opt3" type="button">Export CSV</button>
+        </div>
+        <div class="adm-list" id="admParticipantsList-opt3"></div>
+        <div id="admGuestsWrapper-opt3" class="account-hidden" style="margin-top:18px">
+          <h3 style="font:700 15px/1.3 'Fraunces',Georgia,serif;margin:0 0 8px;color:inherit">Guest Visitors (Not Signed In)</h3>
+          <div class="adm-list" id="admGuestsList-opt3"></div>
+        </div>
+      </div>
+
+      <!-- All Questions & Answers Section -->
+      <div id="admSectionAllQa-opt3" class="account-hidden">
+        <div class="adm-toolbar">
+          <input class="adm-search" id="admAllQaSearch-opt3" type="search" placeholder="Search by question number (e.g. Q12) or learner name…" aria-label="Search questions and answers">
+          <div class="adm-filter-group" role="group" aria-label="Filter by course">
+            <button class="adm-filter-btn active" type="button" data-qa-course="all">All Courses</button>
+            <button class="adm-filter-btn" type="button" data-qa-course="logic">Logic</button>
+            <button class="adm-filter-btn" type="button" data-qa-course="entrepreneurship">Psychology</button>
+            <button class="adm-filter-btn" type="button" data-qa-course="psychology">Psychology</button>
+          </div>
+        </div>
+        <div class="adm-card-meta" id="admAllQaSummary-opt3" style="margin-bottom:10px"></div>
+        <div class="adm-list" id="admAllQaList-opt3"></div>
+      </div>
+
+      <!-- Admins & Permissions Section -->
+      <div id="admSectionAdmins-opt3" class="account-hidden">
+        <div class="adm-card" style="margin-bottom:16px">
+          <div class="adm-card-name">ephramsitotaw99@gmail.com <span class="adm-status-tag super">Primary Super Admin</span></div>
+          <div class="adm-card-meta">Protected owner account · Full access to View Users, View Quiz Progress, Export CSV, Add Admins, and Edit Permissions.</div>
+        </div>
+
+        <form class="adm-form-card account-hidden" id="admAddAdminForm-opt3">
+          <h3>Add Admin Account</h3>
+          <div class="adm-form-grid">
+            <div class="adm-field">
+              <label for="admNewEmail">Admin Email Address</label>
+              <input id="admNewEmail-opt3" type="email" required="" maxlength="128" placeholder="colleague@example.com">
+            </div>
+            <div class="adm-field">
+              <label for="admNewLabel">Role / Name Label</label>
+              <input id="admNewLabel-opt3" type="text" required="" maxlength="120" placeholder="Research Assistant">
+            </div>
+          </div>
+          <div class="adm-perms-grid">
+            <label class="adm-perm-check"><input type="checkbox" id="admNewPermUsers-opt3" checked="">View Users</label>
+            <label class="adm-perm-check"><input type="checkbox" id="admNewPermProgress-opt3" checked="">View Quiz Progress</label>
+            <label class="adm-perm-check"><input type="checkbox" id="admNewPermCsv-opt3" checked="">Export CSV</label>
+            <label class="adm-perm-check"><input type="checkbox" id="admNewPermAdd-opt3">Add Admins</label>
+            <label class="adm-perm-check"><input type="checkbox" id="admNewPermEdit-opt3">Edit Permissions</label>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+            <button class="adm-btn adm-btn-primary" id="admAddAdminSubmit-opt3" type="submit">Add Admin Account</button>
+          </div>
+        </form>
+
+        <div class="adm-list" id="admAdminsList-opt3"></div>
+      </div>
+    </div>
+  </section>
 </div>
 
 <div id="intro-view" class="site-view is-active">
@@ -2190,7 +2323,7 @@ html[data-theme="dark"] .account-signout-btn{border-color:#f87171;color:#fca5a5}
 <header class="top"><div class="eyebrow">Ephrem's Learning Library</div><h1>Choose Your Destination</h1><p class="intro">Every great journey begins with a choice. Select where you would like to go, and make yourself at home.</p><div class="ornament">✦</div></header>
 <section aria-label="Choose a learning path" class="choices">
 <article class="card"><div aria-hidden="true" class="symbol">Ⅰ</div><h2>Logic &amp; Critical Thinking</h2><p>Study arguments, reasoning, philosophical ideas, and practical critical-thinking skills through the original interactive lessons.</p><a class="action" href="#learning" data-view="learning">Explore Logic</a></article>
-<article class="card"><div aria-hidden="true" class="symbol">Ⅱ</div><h2>Entrepreneur</h2><p>Explore entrepreneurship, business marketing, Ethiopian MSEs, feasibility studies, business strategy, and interactive activities.</p><a class="action" href="#entrepreneur" data-view="entrepreneur">Explore Entrepreneurship</a></article><article class="card" data-ephrem-option="3"><div aria-hidden="true" class="symbol">Ⅲ</div><h2>Psychology</h2><p>Explore foundational schools, sensation, perception, learning, memory, motivation, personality, and disorders.</p><a class="action" href="#option-3-psychology">Explore Psychology</a></article>
+<article class="card"><div aria-hidden="true" class="symbol">Ⅱ</div><h2>Entrepreneur</h2><p>Explore entrepreneurship, business marketing, Ethiopian MSEs, feasibility studies, business strategy, and interactive activities.</p><a class="action" href="#entrepreneur" data-view="entrepreneur">Explore Entrepreneurship</a></article>
 <article class="card"><div aria-hidden="true" class="symbol">✉</div><h2>Contact the Owner</h2><p>Have a question or want to get in touch? Connect directly with the owner through Telegram.</p><a class="action" href="https://t.me/ephrem_star" rel="noopener noreferrer" target="_blank">Contact on Telegram</a></article>
 <article class="card"><div aria-hidden="true" class="symbol">✦</div><h2>About the Website</h2><p>Learn about the purpose of this learning space and what you can discover inside.</p><button aria-controls="aboutPanel" aria-expanded="false" class="action outline" id="aboutButton" type="button">Discover More</button></article>
 </section>
@@ -9192,10 +9325,14 @@ let currentAccess = {
 let authMode = 'signin';
 let activeTab = 'participants';
 let activeFilter = 'all';
+let allQaCourseFilter = 'all';
 let participantsData = [];
 let guestSubmissionsData = [];
+let guestMarksMap = new Map();
+const guestExamSaveTimers = {};
 let adminsData = [];
 const expandedUsers = new Set();
+const expandedGuests = new Set();
 let editingAdminEmail = null;
 let armedRemoveEmail = null;
 let armedRemoveGuestId = null;
@@ -9519,6 +9656,50 @@ async function loadGuestSubmissions() {
   guestSubmissionsData = deduped;
 }
 
+async function loadGuestExamMarks() {
+  const p = currentAccess.permissions || EMPTY_PERMS;
+  if (!p.canViewQuizProgress) {
+    guestMarksMap = new Map();
+    return;
+  }
+  const { data, error } = await supabase
+    .from('visitor_exam_marks')
+    .select('visitor_key, course_id, course_title, name, phone, total_questions, answered_count, correct_count, percentage, answers, updated_at')
+    .order('updated_at', { ascending: false })
+    .limit(750);
+  if (error) {
+    const msg = (error.message || '').toLowerCase();
+    if (msg.includes('visitor_exam_marks') && (msg.includes('does not exist') || msg.includes('schema cache'))) {
+      guestMarksMap = new Map();
+      return;
+    }
+    throw error;
+  }
+  const map = new Map();
+  (data || []).forEach((row) => {
+    const key = typeof row.visitor_key === 'string' ? row.visitor_key : '';
+    const cid = typeof row.course_id === 'string' ? row.course_id : '';
+    if (!key || !COURSE_IDS.includes(cid)) return;
+    const ts = toMs(row.updated_at);
+    const cur = map.get(key) || { name: '', phone: '', updatedAtMs: 0, examMarks: {} };
+    if (!cur.name && typeof row.name === 'string' && row.name.trim()) cur.name = row.name.trim();
+    if (!cur.phone && typeof row.phone === 'string' && row.phone.trim()) cur.phone = row.phone.trim();
+    cur.updatedAtMs = Math.max(cur.updatedAtMs, ts);
+    cur.examMarks[cid] = {
+      courseId: cid,
+      courseTitle: typeof row.course_title === 'string' ? row.course_title : COURSE_LABELS[cid],
+      answeredCount: Number(row.answered_count) || 0,
+      correctCount: Number(row.correct_count) || 0,
+      totalQuestions: Number(row.total_questions) || 100,
+      percentage: Number(row.percentage) || 0,
+      answers: sanitizeAnswersMap(row.answers),
+      updatedAtMs: ts,
+    };
+    map.set(key, cur);
+  });
+  guestMarksMap = map;
+}
+
 async function saveVisitorProfileIfSignedIn(name, phone) {
   if (isEmbeddedInStudio() || !currentUser || !currentUser.id) return;
   const cleanName = String(name || '').trim().slice(0, 120);
@@ -9539,7 +9720,7 @@ async function saveVisitorProfileIfSignedIn(name, phone) {
 }
 
 async function saveExamMarkIfSignedIn(payload) {
-  if (isEmbeddedInStudio() || !currentUser || !currentUser.id) return;
+  if (isEmbeddedInStudio()) return;
   const courseId = payload && payload.courseId;
   if (!COURSE_IDS.includes(courseId)) return;
   const totalQuestions = Math.max(1, Math.min(100, Math.round(Number(payload.totalQuestions) || 100)));
@@ -9548,23 +9729,60 @@ async function saveExamMarkIfSignedIn(payload) {
   const percentage = Math.round((correctCount / totalQuestions) * 1000) / 10;
   const courseTitle = clampNonEmpty(payload.courseTitle || COURSE_LABELS[courseId], COURSE_LABELS[courseId], 120);
   const answers = sanitizeAnswersMap(payload.answers || {});
-  try {
-    await supabase.from('exam_marks').upsert(
-      {
-        user_id: currentUser.id,
-        course_id: courseId,
-        course_title: courseTitle,
-        total_questions: totalQuestions,
-        answered_count: answeredCount,
-        correct_count: correctCount,
-        percentage,
-        answers,
-      },
-      { onConflict: 'user_id,course_id' }
-    );
-  } catch (err) {
-    console.warn('Could not save exam progress to Supabase:', err);
+
+  if (currentUser && currentUser.id) {
+    try {
+      await supabase.from('exam_marks').upsert(
+        {
+          user_id: currentUser.id,
+          course_id: courseId,
+          course_title: courseTitle,
+          total_questions: totalQuestions,
+          answered_count: answeredCount,
+          correct_count: correctCount,
+          percentage,
+          answers,
+        },
+        { onConflict: 'user_id,course_id' }
+      );
+    } catch (err) {
+      console.warn('Could not save exam progress to Supabase:', err);
+    }
+    return;
   }
+
+  // Guest visitor: debounce and persist via hardened submit_visitor_quiz RPC
+  if (answeredCount <= 0) return;
+  if (guestExamSaveTimers[courseId]) {
+    window.clearTimeout(guestExamSaveTimers[courseId]);
+  }
+  guestExamSaveTimers[courseId] = window.setTimeout(async () => {
+    try {
+      const localProfile =
+        window.ephremAccountUI && typeof window.ephremAccountUI.getLocalProfile === 'function'
+          ? window.ephremAccountUI.getLocalProfile()
+          : null;
+      const { error } = await supabase.rpc('submit_visitor_quiz', {
+        p_visitor_key: getOrCreateVisitorKey(),
+        p_course_id: courseId,
+        p_course_title: courseTitle,
+        p_name: localProfile && localProfile.name ? String(localProfile.name).trim().slice(0, 120) : '',
+        p_phone: localProfile && localProfile.phone ? String(localProfile.phone).trim().slice(0, 30) : '',
+        p_total_questions: totalQuestions,
+        p_answered_count: answeredCount,
+        p_correct_count: correctCount,
+        p_answers: answers,
+      });
+      if (error) {
+        const msg = (error.message || '').toLowerCase();
+        if (!(msg.includes('submit_visitor_quiz') && (msg.includes('does not exist') || msg.includes('schema cache')))) {
+          console.warn('Could not save guest quiz answers to Supabase:', error.message);
+        }
+      }
+    } catch (err) {
+      console.warn('Could not save guest quiz answers to Supabase:', err);
+    }
+  }, 500);
 }
 
 async function loadParticipants() {
@@ -9700,23 +9918,131 @@ function getFilteredParticipants() {
   });
 }
 
+function parseQuestionNum(key) {
+  const digits = String(key || '').replace(/[^\d]/g, '');
+  const n = Number(digits);
+  if (Number.isFinite(n) && /^q/i.test(String(key))) return n;
+  if (Number.isFinite(n)) return n + 1;
+  return 9999;
+}
+
+function formatQuestionLabel(key) {
+  const s = String(key || '');
+  if (/^q\d+$/i.test(s)) return s.toUpperCase();
+  const idx = Number(s);
+  if (Number.isInteger(idx) && idx >= 0) return 'Q' + (idx + 1);
+  return s.toUpperCase();
+}
+
+function getMergedGuests() {
+  const byKey = new Map();
+  guestSubmissionsData.forEach((g) => {
+    byKey.set(g.visitorKey, {
+      id: g.id,
+      visitorKey: g.visitorKey,
+      name: g.name || 'Guest Visitor',
+      phone: g.phone || '',
+      hasPopup: true,
+      submittedAtMs: g.submittedAtMs || 0,
+      updatedAtMs: g.submittedAtMs || 0,
+      examMarks: {},
+      totalAnswered: 0,
+      totalCorrect: 0,
+      overallPercentage: 0,
+    });
+  });
+  guestMarksMap.forEach((m, key) => {
+    const existing = byKey.get(key) || {
+      id: '',
+      visitorKey: key,
+      name: m.name || 'Anonymous Guest',
+      phone: m.phone || '',
+      hasPopup: Boolean(m.name && m.phone),
+      submittedAtMs: 0,
+      updatedAtMs: 0,
+      examMarks: {},
+      totalAnswered: 0,
+      totalCorrect: 0,
+      overallPercentage: 0,
+    };
+    if ((!existing.name || existing.name === 'Anonymous Guest') && m.name) existing.name = m.name;
+    if (!existing.phone && m.phone) existing.phone = m.phone;
+    existing.examMarks = m.examMarks || {};
+    existing.updatedAtMs = Math.max(existing.updatedAtMs, m.updatedAtMs || 0);
+    existing.totalAnswered = COURSE_IDS.reduce((s, cid) => s + (existing.examMarks[cid] ? existing.examMarks[cid].answeredCount : 0), 0);
+    existing.totalCorrect = COURSE_IDS.reduce((s, cid) => s + (existing.examMarks[cid] ? existing.examMarks[cid].correctCount : 0), 0);
+    existing.overallPercentage = Math.round((existing.totalCorrect / 300) * 1000) / 10;
+    byKey.set(key, existing);
+  });
+  return Array.from(byKey.values()).sort((a, b) => (b.updatedAtMs || b.submittedAtMs) - (a.updatedAtMs || a.submittedAtMs));
+}
+
 function getFilteredGuests() {
-  if (activeFilter === 'active') return [];
   const term = String((document.getElementById('admSearchInput') && document.getElementById('admSearchInput').value) || '')
     .trim()
     .toLowerCase();
-  return guestSubmissionsData.filter((g) => {
+  return getMergedGuests().filter((g) => {
+    if (activeFilter === 'active' && g.totalAnswered <= 0) return false;
+    if (activeFilter === 'research' && !(g.name && g.phone)) return false;
     if (!term) return true;
     return g.name.toLowerCase().includes(term) || g.phone.toLowerCase().includes(term);
   });
+}
+
+function buildAnswersPanelHtml(examMarks) {
+  const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+  const courseBlocks = COURSE_IDS.map((cid) => {
+    const m = examMarks[cid];
+    const entries = m ? Object.entries(m.answers || {}).sort((a, b) => parseQuestionNum(a[0]) - parseQuestionNum(b[0])) : [];
+    if (!entries.length) {
+      return (
+        '<div class="adm-answers-course"><div class="adm-answers-heading">' +
+        esc(COURSE_LABELS[cid]) +
+        '</div><div class="adm-course-detail">No questions answered yet.</div></div>'
+      );
+    }
+    const cells = entries
+      .map(([qKey, optIdx]) => {
+        const optChar = letters[Number(optIdx)] || String(optIdx);
+        return '<span class="adm-ans-cell">' + esc(formatQuestionLabel(qKey)) + ':' + esc(optChar) + '</span>';
+      })
+      .join('');
+    return (
+      '<div class="adm-answers-course"><div class="adm-answers-heading">' +
+      esc(COURSE_LABELS[cid]) +
+      ' (' + entries.length + ' answers)</div><div class="adm-answers-grid">' +
+      cells +
+      '</div></div>'
+    );
+  }).join('');
+  return '<div class="adm-answers-panel">' + courseBlocks + '</div>';
+}
+
+function buildCoursesGridHtml(examMarks) {
+  return COURSE_IDS.map((cid) => {
+    const m = examMarks[cid];
+    const answered = m ? m.answeredCount : 0;
+    const correct = m ? m.correctCount : 0;
+    const total = m ? m.totalQuestions : 100;
+    const pct = m ? m.percentage : 0;
+    return (
+      '<div class="adm-course-box">' +
+      '<div class="adm-course-title">' + esc(COURSE_LABELS[cid]) + '</div>' +
+      '<div class="adm-course-metrics">' + correct + ' / ' + total + ' (' + pct + '%)</div>' +
+      '<div class="adm-course-detail">' + answered + ' answered</div>' +
+      '</div>'
+    );
+  }).join('');
 }
 
 function renderGuestSubmissions() {
   const wrap = document.getElementById('admGuestsWrapper');
   const listEl = document.getElementById('admGuestsList');
   if (!wrap || !listEl) return;
+  const canViewUsers = currentAccess.permissions.canViewUsers;
+  const canViewProgress = currentAccess.permissions.canViewQuizProgress;
   const guests = getFilteredGuests();
-  if (!currentAccess.permissions.canViewUsers || !guests.length) {
+  if ((!canViewUsers && !canViewProgress) || !guests.length) {
     wrap.classList.add('account-hidden');
     listEl.innerHTML = '';
     return;
@@ -9725,45 +10051,103 @@ function renderGuestSubmissions() {
   const canDelete = currentAccess.permissions.canAddAdmins;
   listEl.innerHTML = guests
     .map((g) => {
-      const isArmed = armedRemoveGuestId === g.id;
+      const isArmed = armedRemoveGuestId === g.visitorKey;
+      const isExpanded = expandedGuests.has(g.visitorKey);
+      const displayName = canViewUsers ? g.name : 'Guest ' + g.visitorKey.slice(0, 6);
+      const phoneLabel = canViewUsers ? (g.phone || 'No phone entered') : 'Restricted';
+      const badge = g.hasPopup ? 'Guest Popup' : 'Anonymous Guest';
       return (
         '<article class="adm-card">' +
         '<div class="adm-card-top">' +
         '<div>' +
-        '<div class="adm-card-name">' + esc(g.name) + ' <span class="adm-status-tag">Guest Popup</span></div>' +
-        '<div class="adm-card-meta">Phone: <strong>' + esc(g.phone) + '</strong> · Not signed in · Submitted: ' + esc(formatDate(g.submittedAtMs)) + '</div>' +
+        '<div class="adm-card-name">' + esc(displayName) + ' <span class="adm-status-tag">' + badge + '</span></div>' +
+        '<div class="adm-card-meta">Phone: <strong>' + esc(phoneLabel) + '</strong> · Not signed in · Last active: ' + esc(formatDate(g.updatedAtMs || g.submittedAtMs)) + '</div>' +
         '</div>' +
+        '<div class="adm-card-score">' +
+        '<div class="adm-score-num">' + g.totalCorrect + ' / 300</div>' +
+        '<div class="adm-score-sub">' + g.totalAnswered + ' answered · ' + g.overallPercentage + '%</div>' +
+        '</div>' +
+        '</div>' +
+        (canViewProgress
+          ? '<div class="adm-progress-track"><div class="adm-progress-fill" style="width:' + Math.min(100, Math.round((g.totalAnswered / 300) * 100)) + '%"></div></div>' +
+            '<div class="adm-courses">' + buildCoursesGridHtml(g.examMarks) + '</div>'
+          : '') +
+        '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">' +
+        (canViewProgress
+          ? '<button class="adm-btn" type="button" data-toggle-guest-answers="' + esc(g.visitorKey) + '">' +
+            (isExpanded ? 'Hide Question Answers' : 'View Question-by-Question Answers') +
+            '</button>'
+          : '') +
         (canDelete
-          ? '<button class="adm-btn adm-btn-danger" type="button" data-remove-guest="' + esc(g.id) + '">' + (isArmed ? 'Confirm Remove' : 'Remove') + '</button>'
+          ? '<button class="adm-btn adm-btn-danger" type="button" data-remove-guest="' + esc(g.visitorKey) + '">' + (isArmed ? 'Confirm Remove' : 'Remove') + '</button>'
           : '') +
         '</div>' +
+        (isExpanded && canViewProgress ? buildAnswersPanelHtml(g.examMarks) : '') +
         '</article>'
       );
     })
     .join('');
 
+  listEl.querySelectorAll('[data-toggle-guest-answers]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-toggle-guest-answers');
+      if (!key) return;
+      if (expandedGuests.has(key)) expandedGuests.delete(key);
+      else expandedGuests.add(key);
+      renderGuestSubmissions();
+      updateExpandAllButton();
+    });
+  });
+
   listEl.querySelectorAll('[data-remove-guest]').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      const id = btn.getAttribute('data-remove-guest');
-      if (!id) return;
-      if (armedRemoveGuestId !== id) {
-        armedRemoveGuestId = id;
+      const key = btn.getAttribute('data-remove-guest');
+      if (!key) return;
+      if (armedRemoveGuestId !== key) {
+        armedRemoveGuestId = key;
         renderGuestSubmissions();
         return;
       }
       armedRemoveGuestId = null;
       btn.disabled = true;
+      const target = getMergedGuests().find((g) => g.visitorKey === key);
       try {
-        const { error } = await supabase.from('visitor_submissions').delete().eq('id', id);
-        if (error) throw error;
-        guestSubmissionsData = guestSubmissionsData.filter((item) => item.id !== id);
+        if (target && target.id) {
+          const { error } = await supabase.from('visitor_submissions').delete().eq('id', target.id);
+          if (error) throw error;
+        }
+        const { error: marksErr } = await supabase.from('visitor_exam_marks').delete().eq('visitor_key', key);
+        if (marksErr) {
+          const msg = (marksErr.message || '').toLowerCase();
+          if (!(msg.includes('visitor_exam_marks') && (msg.includes('does not exist') || msg.includes('schema cache')))) {
+            throw marksErr;
+          }
+        }
+        guestSubmissionsData = guestSubmissionsData.filter((item) => item.visitorKey !== key);
+        guestMarksMap.delete(key);
+        expandedGuests.delete(key);
         renderParticipants();
-        setBanner('Removed guest submission.', 'success');
+        renderAllQa();
+        setBanner('Removed guest visitor record.', 'success');
       } catch (err) {
-        setBanner(err && err.message ? err.message : 'Could not remove guest submission.', 'error');
+        setBanner(err && err.message ? err.message : 'Could not remove guest visitor.', 'error');
       }
     });
   });
+}
+
+function updateExpandAllButton() {
+  const btn = document.getElementById('admExpandAllBtn');
+  if (!btn) return;
+  const canViewProgress = currentAccess.permissions.canViewQuizProgress;
+  const rows = getFilteredParticipants();
+  const guests = getFilteredGuests();
+  btn.classList.toggle('account-hidden', !canViewProgress || (!rows.length && !guests.length));
+  const allExpanded =
+    (rows.length > 0 || guests.length > 0) &&
+    rows.every((p) => expandedUsers.has(p.uid)) &&
+    guests.every((g) => expandedGuests.has(g.visitorKey));
+  btn.textContent = allExpanded ? 'Collapse All Answers' : 'Expand All Answers';
 }
 
 function renderParticipants() {
@@ -9774,14 +10158,21 @@ function renderParticipants() {
   const listEl = document.getElementById('admParticipantsList');
   if (!listEl) return;
 
+  const allGuests = getMergedGuests();
   const optInCount =
     participantsData.filter((p) => p.researchOptIn || (p.researchName && p.researchPhone)).length +
-    guestSubmissionsData.length;
-  const totalAns = participantsData.reduce((s, p) => s + p.totalAnswered, 0);
-  const avgScore = participantsData.length
-    ? Math.round((participantsData.reduce((s, p) => s + p.overallPercentage, 0) / participantsData.length) * 10) / 10
+    allGuests.filter((g) => g.name && g.phone).length;
+  const totalAns =
+    participantsData.reduce((s, p) => s + p.totalAnswered, 0) +
+    allGuests.reduce((s, g) => s + g.totalAnswered, 0);
+  const activeLearners = [
+    ...participantsData.filter((p) => p.totalAnswered > 0),
+    ...allGuests.filter((g) => g.totalAnswered > 0),
+  ];
+  const avgScore = activeLearners.length
+    ? Math.round((activeLearners.reduce((s, p) => s + p.overallPercentage, 0) / activeLearners.length) * 10) / 10
     : 0;
-  if (totalEl) totalEl.textContent = String(participantsData.length + guestSubmissionsData.length);
+  if (totalEl) totalEl.textContent = String(participantsData.length + allGuests.length);
   if (optEl) optEl.textContent = String(optInCount);
   if (ansEl) ansEl.textContent = String(totalAns);
   if (avgEl) avgEl.textContent = avgScore + '%';
@@ -9792,6 +10183,7 @@ function renderParticipants() {
   }
 
   renderGuestSubmissions();
+  updateExpandAllButton();
 
   const rows = getFilteredParticipants();
   if (!currentAccess.permissions.canViewUsers && !currentAccess.permissions.canViewQuizProgress) {
@@ -9799,63 +10191,17 @@ function renderParticipants() {
     return;
   }
   if (!rows.length) {
-    listEl.innerHTML = guestSubmissionsData.length
-      ? '<div class="adm-empty">No signed-in accounts match this filter yet—guest popup submissions are listed below.</div>'
+    listEl.innerHTML = allGuests.length
+      ? '<div class="adm-empty">No signed-in accounts match this filter yet—guest visitors are listed below.</div>'
       : '<div class="adm-empty">No matching participants found yet.</div>';
     return;
   }
 
-  const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
   listEl.innerHTML = rows
     .map((p) => {
       const displayTitle = p.researchName ? p.researchName + ' (' + p.displayName + ')' : p.displayName;
       const phoneText = p.researchPhone || 'No phone entered';
       const isExpanded = expandedUsers.has(p.uid);
-      const coursesHtml = COURSE_IDS.map((cid) => {
-        const m = p.examMarks[cid];
-        const answered = m ? m.answeredCount : 0;
-        const correct = m ? m.correctCount : 0;
-        const total = m ? m.totalQuestions : 100;
-        const pct = m ? m.percentage : 0;
-        return (
-          '<div class="adm-course-box">' +
-          '<div class="adm-course-title">' + esc(COURSE_LABELS[cid]) + '</div>' +
-          '<div class="adm-course-metrics">' + correct + ' / ' + total + ' (' + pct + '%)</div>' +
-          '<div class="adm-course-detail">' + answered + ' answered</div>' +
-          '</div>'
-        );
-      }).join('');
-
-      let answersPanelHtml = '';
-      if (isExpanded && currentAccess.permissions.canViewQuizProgress) {
-        const courseBlocks = COURSE_IDS.map((cid) => {
-          const m = p.examMarks[cid];
-          const entries = m ? Object.entries(m.answers || {}).sort((a, b) => Number(a[0]) - Number(b[0])) : [];
-          if (!entries.length) {
-            return (
-              '<div class="adm-answers-course"><div class="adm-answers-heading">' +
-              esc(COURSE_LABELS[cid]) +
-              '</div><div class="adm-course-detail">No questions answered yet.</div></div>'
-            );
-          }
-          const cells = entries
-            .map(([qIdx, optIdx]) => {
-              const qNum = Number(qIdx) + 1;
-              const optChar = letters[Number(optIdx)] || String(optIdx);
-              return '<span class="adm-ans-cell">Q' + qNum + ':' + optChar + '</span>';
-            })
-            .join('');
-          return (
-            '<div class="adm-answers-course"><div class="adm-answers-heading">' +
-            esc(COURSE_LABELS[cid]) +
-            ' (' + entries.length + ' answers)</div><div class="adm-answers-grid">' +
-            cells +
-            '</div></div>'
-          );
-        }).join('');
-        answersPanelHtml = '<div class="adm-answers-panel">' + courseBlocks + '</div>';
-      }
-
       return (
         '<article class="adm-card">' +
         '<div class="adm-card-top">' +
@@ -9869,13 +10215,13 @@ function renderParticipants() {
         '</div>' +
         '</div>' +
         '<div class="adm-progress-track"><div class="adm-progress-fill" style="width:' + Math.min(100, Math.round((p.totalAnswered / 300) * 100)) + '%"></div></div>' +
-        '<div class="adm-courses">' + coursesHtml + '</div>' +
+        '<div class="adm-courses">' + buildCoursesGridHtml(p.examMarks) + '</div>' +
         (currentAccess.permissions.canViewQuizProgress
           ? '<div style="margin-top:10px"><button class="adm-btn" type="button" data-toggle-answers="' + esc(p.uid) + '">' +
             (isExpanded ? 'Hide Question Answers' : 'View Question-by-Question Answers') +
             '</button></div>'
           : '') +
-        answersPanelHtml +
+        (isExpanded && currentAccess.permissions.canViewQuizProgress ? buildAnswersPanelHtml(p.examMarks) : '') +
         '</article>'
       );
     })
@@ -9890,6 +10236,126 @@ function renderParticipants() {
       renderParticipants();
     });
   });
+}
+
+function renderAllQa() {
+  const listEl = document.getElementById('admAllQaList');
+  const summaryEl = document.getElementById('admAllQaSummary');
+  if (!listEl) return;
+  if (!currentAccess.permissions.canViewQuizProgress) {
+    if (summaryEl) summaryEl.textContent = '';
+    listEl.innerHTML = '<div class="adm-empty">Your admin role does not have View Quiz Progress permission enabled.</div>';
+    return;
+  }
+
+  const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+  const term = String((document.getElementById('admAllQaSearch') && document.getElementById('admAllQaSearch').value) || '')
+    .trim()
+    .toLowerCase();
+
+  const questionMap = new Map();
+  const ingestLearner = (examMarks, label, phone, isGuest) => {
+    COURSE_IDS.forEach((cid) => {
+      if (allQaCourseFilter !== 'all' && cid !== allQaCourseFilter) return;
+      const m = examMarks && examMarks[cid];
+      if (!m || !m.answers) return;
+      Object.entries(m.answers).forEach(([qKey, optIdxRaw]) => {
+        const qNum = parseQuestionNum(qKey);
+        const qLabel = formatQuestionLabel(qKey);
+        const bucketKey = cid + '::' + qNum;
+        let bucket = questionMap.get(bucketKey);
+        if (!bucket) {
+          bucket = {
+            courseId: cid,
+            courseTitle: COURSE_LABELS[cid],
+            qNum,
+            qLabel,
+            counts: {},
+            responses: [],
+          };
+          questionMap.set(bucketKey, bucket);
+        }
+        const optIdx = Number(optIdxRaw);
+        const optChar = letters[optIdx] || String(optIdx);
+        bucket.counts[optChar] = (bucket.counts[optChar] || 0) + 1;
+        bucket.responses.push({ label, phone, isGuest, optChar });
+      });
+    });
+  };
+
+  participantsData.forEach((p) => {
+    ingestLearner(p.examMarks, p.researchName || p.displayName || 'Learner', p.researchPhone || '', false);
+  });
+  getMergedGuests().forEach((g) => {
+    const label = currentAccess.permissions.canViewUsers ? g.name : 'Guest ' + g.visitorKey.slice(0, 6);
+    const phone = currentAccess.permissions.canViewUsers ? g.phone : '';
+    ingestLearner(g.examMarks, label, phone, true);
+  });
+
+  const courseOrder = { logic: 0, entrepreneurship: 1, psychology: 2 };
+  let items = Array.from(questionMap.values()).sort((a, b) => {
+    if (courseOrder[a.courseId] !== courseOrder[b.courseId]) return courseOrder[a.courseId] - courseOrder[b.courseId];
+    return a.qNum - b.qNum;
+  });
+
+  if (term) {
+    items = items.filter((item) => {
+      if (item.qLabel.toLowerCase().includes(term) || item.courseTitle.toLowerCase().includes(term)) return true;
+      return item.responses.some((r) => r.label.toLowerCase().includes(term) || r.phone.toLowerCase().includes(term));
+    });
+  }
+
+  const totalResponses = items.reduce((s, item) => s + item.responses.length, 0);
+  if (summaryEl) {
+    summaryEl.textContent = items.length + ' unique questions answered · ' + totalResponses + ' total learner responses (signed-in + guests combined)';
+  }
+
+  if (!items.length) {
+    listEl.innerHTML = '<div class="adm-empty">No question responses recorded for this filter yet.</div>';
+    return;
+  }
+
+  listEl.innerHTML = items
+    .map((item) => {
+      const total = item.responses.length || 1;
+      const optKeys = ['A', 'B', 'C', 'D'].concat(
+        Object.keys(item.counts).filter((k) => !['A', 'B', 'C', 'D'].includes(k)).sort()
+      );
+      const barsHtml = optKeys
+        .map((k) => {
+          const c = item.counts[k] || 0;
+          const pct = Math.round((c / total) * 100);
+          return (
+            '<div class="adm-qa-bar-row">' +
+            '<span>' + esc(k) + '</span>' +
+            '<div class="adm-qa-track"><div class="adm-qa-fill" style="width:' + pct + '%"></div></div>' +
+            '<span style="text-align:right">' + c + ' (' + pct + '%)</span>' +
+            '</div>'
+          );
+        })
+        .join('');
+      const learnersHtml = item.responses
+        .map((r) => (
+          '<div class="adm-qa-learner">' +
+          '<span><strong>' + esc(r.label) + '</strong>' +
+          (r.phone ? ' · ' + esc(r.phone) : '') +
+          ' <span class="adm-status-tag">' + (r.isGuest ? 'Guest' : 'Account') + '</span></span>' +
+          '<span class="adm-qa-choice">Choice ' + esc(r.optChar) + '</span>' +
+          '</div>'
+        ))
+        .join('');
+      return (
+        '<article class="adm-qa-card">' +
+        '<div class="adm-qa-head">' +
+        '<div class="adm-qa-title">' + esc(item.courseTitle) + ' · ' + esc(item.qLabel) + '</div>' +
+        '<div class="adm-qa-meta">' + item.responses.length + (item.responses.length === 1 ? ' response' : ' responses') + '</div>' +
+        '</div>' +
+        '<div class="adm-qa-bars">' + barsHtml + '</div>' +
+        '<div class="adm-qa-learners">' + learnersHtml + '</div>' +
+        '</article>'
+      );
+    })
+    .join('');
 }
 
 function permSummary(perms) {
@@ -10083,22 +10549,25 @@ function exportCsv() {
     );
   });
   getFilteredGuests().forEach((g) => {
+    const l = g.examMarks.logic;
+    const e = g.examMarks.entrepreneurship;
+    const ps = g.examMarks.psychology;
     lines.push(
       [
-        'Guest (Popup only)',
+        g.hasPopup ? 'Guest (Popup)' : 'Anonymous Guest',
         g.name,
         g.phone,
         '',
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        '0%',
-        formatDate(g.submittedAtMs),
+        l ? l.correctCount : 0,
+        l ? l.answeredCount : 0,
+        e ? e.correctCount : 0,
+        e ? e.answeredCount : 0,
+        ps ? ps.correctCount : 0,
+        ps ? ps.answeredCount : 0,
+        g.totalCorrect,
+        g.totalAnswered,
+        g.overallPercentage + '%',
+        formatDate(g.updatedAtMs || g.submittedAtMs),
       ]
         .map(csvCell)
         .join(',')
@@ -10117,18 +10586,30 @@ function exportCsv() {
 
 function switchTab(tab) {
   const canManageAdmins = currentAccess.permissions.canAddAdmins || currentAccess.permissions.canEditPermissions;
-  activeTab = tab === 'admins' && canManageAdmins ? 'admins' : 'participants';
+  const canViewProgress = currentAccess.permissions.canViewQuizProgress;
+  if (tab === 'admins' && canManageAdmins) activeTab = 'admins';
+  else if (tab === 'all_qa' && canViewProgress) activeTab = 'all_qa';
+  else activeTab = 'participants';
+
   const tabP = document.getElementById('admTabParticipants');
+  const tabQ = document.getElementById('admTabAllQa');
   const tabA = document.getElementById('admTabAdmins');
   const secP = document.getElementById('admSectionParticipants');
+  const secQ = document.getElementById('admSectionAllQa');
   const secA = document.getElementById('admSectionAdmins');
   if (tabP) tabP.classList.toggle('active', activeTab === 'participants');
+  if (tabQ) {
+    tabQ.classList.toggle('account-hidden', !canViewProgress);
+    tabQ.classList.toggle('active', activeTab === 'all_qa');
+  }
   if (tabA) {
     tabA.classList.toggle('account-hidden', !canManageAdmins);
     tabA.classList.toggle('active', activeTab === 'admins');
   }
   if (secP) secP.classList.toggle('account-hidden', activeTab !== 'participants');
+  if (secQ) secQ.classList.toggle('account-hidden', activeTab !== 'all_qa');
   if (secA) secA.classList.toggle('account-hidden', activeTab !== 'admins');
+  if (activeTab === 'all_qa') renderAllQa();
 }
 
 async function refreshAdminData() {
@@ -10140,12 +10621,13 @@ async function refreshAdminData() {
   }
   setBanner('', '');
   try {
-    const tasks = [loadParticipants(), loadGuestSubmissions()];
+    const tasks = [loadParticipants(), loadGuestSubmissions(), loadGuestExamMarks()];
     if (currentAccess.permissions.canAddAdmins || currentAccess.permissions.canEditPermissions) {
       tasks.push(loadAdmins());
     }
     await Promise.all(tasks);
     renderParticipants();
+    renderAllQa();
     renderAdmins();
   } catch (err) {
     setBanner(err && err.message ? err.message : 'Could not load admin data from Supabase.', 'error');
@@ -10233,6 +10715,9 @@ async function handleStandaloneSignOut() {
   profileSyncedUid = null;
   participantsData = [];
   guestSubmissionsData = [];
+  guestMarksMap = new Map();
+  expandedUsers.clear();
+  expandedGuests.clear();
   adminsData = [];
   currentAccess = {
     isSignedIn: false,
@@ -10350,10 +10835,33 @@ const admRefreshBtn = document.getElementById('admRefreshBtn');
 if (admRefreshBtn) admRefreshBtn.addEventListener('click', refreshAdminData);
 const admTabP = document.getElementById('admTabParticipants');
 if (admTabP) admTabP.addEventListener('click', () => switchTab('participants'));
+const admTabQ = document.getElementById('admTabAllQa');
+if (admTabQ) admTabQ.addEventListener('click', () => switchTab('all_qa'));
 const admTabA = document.getElementById('admTabAdmins');
 if (admTabA) admTabA.addEventListener('click', () => switchTab('admins'));
 const admSearch = document.getElementById('admSearchInput');
 if (admSearch) admSearch.addEventListener('input', renderParticipants);
+const admAllQaSearch = document.getElementById('admAllQaSearch');
+if (admAllQaSearch) admAllQaSearch.addEventListener('input', renderAllQa);
+const admExpandAllBtn = document.getElementById('admExpandAllBtn');
+if (admExpandAllBtn) {
+  admExpandAllBtn.addEventListener('click', () => {
+    const rows = getFilteredParticipants();
+    const guests = getFilteredGuests();
+    const allExpanded =
+      (rows.length > 0 || guests.length > 0) &&
+      rows.every((p) => expandedUsers.has(p.uid)) &&
+      guests.every((g) => expandedGuests.has(g.visitorKey));
+    if (allExpanded) {
+      rows.forEach((p) => expandedUsers.delete(p.uid));
+      guests.forEach((g) => expandedGuests.delete(g.visitorKey));
+    } else {
+      rows.forEach((p) => expandedUsers.add(p.uid));
+      guests.forEach((g) => expandedGuests.add(g.visitorKey));
+    }
+    renderParticipants();
+  });
+}
 const admExport = document.getElementById('admExportCsvBtn');
 if (admExport) admExport.addEventListener('click', exportCsv);
 
@@ -10362,6 +10870,14 @@ document.querySelectorAll('[data-adm-filter]').forEach((btn) => {
     activeFilter = btn.getAttribute('data-adm-filter') || 'all';
     document.querySelectorAll('[data-adm-filter]').forEach((b) => b.classList.toggle('active', b === btn));
     renderParticipants();
+  });
+});
+
+document.querySelectorAll('[data-qa-course]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    allQaCourseFilter = btn.getAttribute('data-qa-course') || 'all';
+    document.querySelectorAll('[data-qa-course]').forEach((b) => b.classList.toggle('active', b === btn));
+    renderAllQa();
   });
 });
 
