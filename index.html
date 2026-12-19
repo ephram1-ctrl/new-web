@@ -1048,6 +1048,12 @@ body { margin: 0; }
 .account-logout-btn:hover{background:#fee2e2;transform:translate(-1px,-1px);box-shadow:4px 4px 0 #7f1d1d}
 .account-signout-btn{border:1.5px solid #b91c1c;background:transparent;color:#b91c1c;padding:11px 14px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer}
 .account-signout-btn:hover{background:rgba(185,28,28,.08)}
+.supa-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 14px;border:1px solid #e2e5e9;border-radius:10px;background:#f3f4f6}
+.supa-tab{border:0;background:transparent;color:#4b5563;padding:8px 10px;border-radius:7px;font:700 12px 'Manrope',system-ui,sans-serif;cursor:pointer}
+.supa-tab.active{background:#ffffff;color:#0f766e;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+html[data-theme="dark"] .supa-tabs{background:#0b0d10;border-color:#242933}
+html[data-theme="dark"] .supa-tab{color:#9ca3af}
+html[data-theme="dark"] .supa-tab.active{background:#191d24;color:#2dd4bf}
 .adm-overlay{position:fixed;inset:0;z-index:10100;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(11,13,16,.76);backdrop-filter:blur(6px)}
 .adm-overlay.open{display:flex}
 .adm-shell{width:min(1080px,100%);max-height:92vh;display:flex;flex-direction:column;background:#ffffff;color:#111315;border:1px solid #e2e5e9;border-radius:14px;box-shadow:0 28px 70px rgba(11,13,16,.34);overflow:hidden;font-family:'Manrope',system-ui,-apple-system,Arial,sans-serif}
@@ -2057,7 +2063,33 @@ html[data-theme="dark"] .account-signout-btn{border-color:#f87171;color:#fca5a5}
       <button class="account-signout-btn account-hidden" id="adminSignOutBtn" type="button">Log Out</button>
       <button class="account-close" id="closeAccountInfo" type="button">Close</button>
     </div>
-    <p class="account-privacy">This profile is stored in this browser only. When signed in with Google on this website, your study profile and quiz scores also sync securely to the cloud database.</p>
+    <p class="account-privacy">This profile is stored in this browser. When signed in on this website, your study profile and quiz scores also sync securely to Supabase.</p>
+  </section>
+</div>
+
+<!-- Standalone Email + Password Sign-In Overlay (Supabase, no 2FA required) -->
+<div class="account-overlay" id="supabaseAuthOverlay" role="dialog" aria-modal="true" aria-labelledby="supabaseAuthTitle">
+  <section class="account-dialog">
+    <div class="eyebrow" style="margin-bottom:10px">Admin &amp; Cloud Sync Login</div>
+    <h2 id="supabaseAuthTitle">Sign In to Website</h2>
+    <p class="account-sub">Sign in with your email and password (no 2FA or Google popup required) to access the Admin Control Center or sync your quiz progress.</p>
+    <div class="supa-tabs" role="tablist" aria-label="Authentication mode">
+      <button class="supa-tab active" id="supaTabSignIn" type="button" role="tab" aria-selected="true">Sign In</button>
+      <button class="supa-tab" id="supaTabSignUp" type="button" role="tab" aria-selected="false">Create Account</button>
+    </div>
+    <form id="supabaseAuthForm">
+      <div id="supaNameField" class="account-hidden">
+        <label for="supaAuthName">Full Name</label>
+        <input id="supaAuthName" type="text" maxlength="120" autocomplete="name" placeholder="Your full name">
+      </div>
+      <label for="supaAuthEmail">Email Address</label>
+      <input id="supaAuthEmail" type="email" required="" maxlength="128" autocomplete="email" placeholder="you@example.com">
+      <label for="supaAuthPassword">Password</label>
+      <input id="supaAuthPassword" type="password" required="" minlength="6" autocomplete="current-password" placeholder="Your password">
+      <button class="account-submit" id="supaAuthSubmit" type="submit">Sign In</button>
+      <button class="account-close" id="supaAuthCancel" type="button" style="width:100%;margin-top:8px;">Cancel</button>
+      <div class="account-status" id="supaAuthStatus" role="status" aria-live="polite"></div>
+    </form>
   </section>
 </div>
 
@@ -2113,8 +2145,8 @@ html[data-theme="dark"] .account-signout-btn{border-color:#f87171;color:#fca5a5}
           <h3>Add Admin Account</h3>
           <div class="adm-form-grid">
             <div class="adm-field">
-              <label for="admNewEmail">Google Email Address</label>
-              <input id="admNewEmail" type="email" required="" maxlength="128" placeholder="colleague@gmail.com">
+              <label for="admNewEmail">Admin Email Address</label>
+              <input id="admNewEmail" type="email" required="" maxlength="128" placeholder="colleague@example.com">
             </div>
             <div class="adm-field">
               <label for="admNewLabel">Role / Name Label</label>
@@ -9106,33 +9138,12 @@ window.setTimeout(function(){
 })();
 </script>
 
-<script type="module" id="ephrem-standalone-firebase-admin">
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
-import {
-  getAuth,
-  GoogleAuthProvider,
-  onAuthStateChanged,
-  signInWithPopup,
-  signOut,
-} from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
-import {
-  collection,
-  collectionGroup,
-  deleteDoc,
-  doc,
-  getDoc,
-  getDocs,
-  getFirestore,
-  limit,
-  query,
-  serverTimestamp,
-  setDoc,
-  Timestamp,
-  updateDoc,
-  where,
-} from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
+<script type="module" id="ephrem-standalone-supabase-admin">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
 const SUPER_ADMIN_EMAIL = 'ephramsitotaw99@gmail.com';
+const SUPABASE_URL = 'https://aodyiokkpgfvxrqgehmq.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_GCWq4EBS91tnjXVkSlb3gQ_agWKTO-t';
 const COURSE_IDS = ['logic', 'entrepreneurship', 'psychology'];
 const COURSE_LABELS = {
   logic: 'Logic & Critical Thinking',
@@ -9155,21 +9166,13 @@ const FULL_PERMS = {
   canEditPermissions: true,
 };
 
-const firebaseConfig = {
-  projectId: 'gen-lang-client-0633779855',
-  appId: '1:246324237730:web:96afe7bbe396e35052cefb',
-  apiKey: 'AIzaSyDe5zsmbcozydzQOlgQANGgI8sXnN3l2r4',
-  authDomain: 'gen-lang-client-0633779855.firebaseapp.com',
-  firestoreDatabaseId: 'ai-studio-ephremhtmlstudio-11dfa81f-c8f3-4309-a72a-6191fd495b74',
-  storageBucket: 'gen-lang-client-0633779855.firebasestorage.app',
-  messagingSenderId: '246324237730',
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
-const auth = getAuth(app);
-const googleProvider = new GoogleAuthProvider();
-googleProvider.setCustomParameters({ prompt: 'select_account' });
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+  auth: {
+    persistSession: true,
+    autoRefreshToken: true,
+    detectSessionInUrl: false,
+  },
+});
 
 let currentUser = null;
 let currentAccess = {
@@ -9180,6 +9183,7 @@ let currentAccess = {
   email: '',
   permissions: Object.assign({}, EMPTY_PERMS),
 };
+let authMode = 'signin';
 let activeTab = 'participants';
 let activeFilter = 'all';
 let participantsData = [];
@@ -9202,17 +9206,6 @@ function normEmail(email) {
   return String(email || '').trim().toLowerCase().slice(0, 128);
 }
 
-function normalizePermissions(raw) {
-  const p = raw && typeof raw === 'object' ? raw : {};
-  return {
-    canViewUsers: p.canViewUsers === true,
-    canViewQuizProgress: p.canViewQuizProgress === true,
-    canExportCsv: p.canExportCsv === true,
-    canAddAdmins: p.canAddAdmins === true,
-    canEditPermissions: p.canEditPermissions === true,
-  };
-}
-
 function clampNonEmpty(value, fallback, max) {
   const t = String(value || '').trim().slice(0, max);
   return t.length >= 1 ? t : String(fallback).slice(0, max);
@@ -9230,6 +9223,12 @@ function sanitizeAnswersMap(raw) {
   return clean;
 }
 
+function toMs(iso) {
+  if (!iso) return 0;
+  const n = Date.parse(iso);
+  return Number.isNaN(n) ? 0 : n;
+}
+
 function formatDate(ms) {
   if (!ms) return '—';
   try {
@@ -9244,27 +9243,21 @@ function formatDate(ms) {
 }
 
 function formatAuthError(err) {
-  const code = err && err.code ? err.code : '';
-  if (code === 'auth/popup-closed-by-user') {
-    return 'Sign-in window was closed before completing Google login.';
+  const msg = err && err.message ? err.message : String(err || '');
+  const lower = msg.toLowerCase();
+  if (lower.includes('invalid login credentials')) {
+    return 'Incorrect email or password. Try again or switch to Create Account.';
   }
-  if (code === 'auth/popup-blocked') {
-    return 'Your browser blocked the Google sign-in popup. Allow popups for this site and click Login as Admin again.';
+  if (lower.includes('email not confirmed')) {
+    return 'Please confirm your email address first (or turn off Confirm email in Supabase → Authentication → Providers → Email).';
   }
-  if (code === 'auth/cancelled-popup-request') {
-    return 'A Google sign-in window is already open. Finish or close it first.';
+  if (lower.includes('user already registered')) {
+    return 'This email already has an account. Switch to Sign In instead.';
   }
-  if (code === 'auth/operation-not-supported-in-this-environment') {
-    return 'Google sign-in popups cannot run from a local file:// path. Open this website over http://localhost or an https:// host (and authorize that domain in Firebase Authentication settings).';
+  if (lower.includes('failed to fetch') || lower.includes('network')) {
+    return 'Could not reach Supabase. Check your internet connection and retry.';
   }
-  if (code === 'auth/unauthorized-domain') {
-    const host = window.location.hostname || 'this domain';
-    return 'Domain "' + host + '" is not yet authorized in Firebase Console → Authentication → Settings → Authorized domains.';
-  }
-  if (code === 'auth/network-request-failed') {
-    return 'Network error reaching Google sign-in. Check your connection and try again.';
-  }
-  return err && err.message ? err.message : 'Could not complete Google sign-in.';
+  return msg || 'Could not complete authentication.';
 }
 
 function setBanner(msg, kind) {
@@ -9279,12 +9272,26 @@ function setBanner(msg, kind) {
   el.className = 'adm-banner' + (kind === 'error' ? ' error' : kind === 'success' ? ' success' : '');
 }
 
+function setAuthStatus(msg, isGood) {
+  const el = document.getElementById('supaAuthStatus');
+  if (!el) return;
+  el.textContent = msg || '';
+  el.className = isGood ? 'account-status good' : 'account-status';
+}
+
 function isEmbeddedInStudio() {
   return Boolean(window.ephremAccountUI && window.ephremAccountUI.isEmbeddedWithStudio());
 }
 
+function getDisplayName(user) {
+  if (!user) return 'Ephrem Learner';
+  const meta = user.user_metadata || {};
+  const raw = meta.full_name || meta.name || (user.email ? user.email.split('@')[0] : 'Ephrem Learner');
+  return clampNonEmpty(raw, 'Ephrem Learner', 120);
+}
+
 async function resolveAdminAccess(user) {
-  if (!user || !user.emailVerified || !user.email) {
+  if (!user || !user.email) {
     return {
       isSignedIn: Boolean(user),
       isAdmin: false,
@@ -9306,20 +9313,29 @@ async function resolveAdminAccess(user) {
     };
   }
   try {
-    const snap = await getDoc(doc(db, 'admins', cleanEmail));
-    if (snap.exists() && snap.data().enabled === true) {
-      const data = snap.data();
+    const { data, error } = await supabase
+      .from('admins')
+      .select('label, enabled, can_view_users, can_view_quiz_progress, can_export_csv, can_add_admins, can_edit_permissions')
+      .eq('email', cleanEmail)
+      .maybeSingle();
+    if (!error && data && data.enabled === true) {
       return {
         isSignedIn: true,
         isAdmin: true,
         isSuperAdmin: false,
         label: typeof data.label === 'string' && data.label.trim() ? data.label : 'Admin',
         email: user.email,
-        permissions: normalizePermissions(data.permissions),
+        permissions: {
+          canViewUsers: data.can_view_users === true,
+          canViewQuizProgress: data.can_view_quiz_progress === true,
+          canExportCsv: data.can_export_csv === true,
+          canAddAdmins: data.can_add_admins === true,
+          canEditPermissions: data.can_edit_permissions === true,
+        },
       };
     }
   } catch (err) {
-    // Non-admins get denied on missing docs; treat as standard learner
+    // Non-admin fallback
   }
   return {
     isSignedIn: true,
@@ -9332,54 +9348,48 @@ async function resolveAdminAccess(user) {
 }
 
 async function upsertUserProfile(user) {
-  if (!user || !user.uid || !user.emailVerified) return;
-  const uid = user.uid;
-  const ref = doc(db, 'users', uid);
-  const displayName = clampNonEmpty(
-    user.displayName || (user.email ? user.email.split('@')[0] : 'Ephrem Learner'),
-    'Ephrem Learner',
-    120
-  );
-  const email = clampNonEmpty(user.email || uid + '@user.local', 'user@example.com', 200);
-  const photoUrl = user.photoURL ? String(user.photoURL).trim().slice(0, 500) : '';
+  if (!user || !user.id || !user.email) return;
+  const uid = user.id;
+  const displayName = getDisplayName(user);
+  const email = normEmail(user.email);
+  const nowIso = new Date().toISOString();
 
-  const snap = await getDoc(ref);
-  let remoteResearch = { researchName: '', researchPhone: '' };
-  if (snap.exists()) {
-    const updatePayload = {
-      displayName,
-      email,
-      updatedAt: serverTimestamp(),
-      lastLoginAt: serverTimestamp(),
-    };
-    if (photoUrl) updatePayload.photoUrl = photoUrl;
-    await updateDoc(ref, updatePayload);
-    const d = snap.data();
-    remoteResearch = {
-      researchName: typeof d.researchName === 'string' ? d.researchName : '',
-      researchPhone: typeof d.researchPhone === 'string' ? d.researchPhone : '',
-    };
+  const { data: existing } = await supabase
+    .from('profiles')
+    .select('research_name, research_phone')
+    .eq('id', uid)
+    .maybeSingle();
+
+  let remoteName = '';
+  let remotePhone = '';
+  if (existing) {
+    await supabase
+      .from('profiles')
+      .update({
+        display_name: displayName,
+        email,
+        last_login_at: nowIso,
+      })
+      .eq('id', uid);
+    remoteName = typeof existing.research_name === 'string' ? existing.research_name : '';
+    remotePhone = typeof existing.research_phone === 'string' ? existing.research_phone : '';
   } else {
-    const createPayload = {
-      uid,
-      displayName,
+    await supabase.from('profiles').insert({
+      id: uid,
+      display_name: displayName,
       email,
-      createdAt: serverTimestamp(),
-      updatedAt: serverTimestamp(),
-      lastLoginAt: serverTimestamp(),
-    };
-    if (photoUrl) createPayload.photoUrl = photoUrl;
-    await setDoc(ref, createPayload);
+      research_opt_in: false,
+      last_login_at: nowIso,
+    });
   }
 
-  // Sync local visitor profile <-> Firestore in a separate allowed updateDoc if needed
   const localProfile = window.ephremAccountUI ? window.ephremAccountUI.getLocalProfile() : null;
-  if (remoteResearch.researchName && remoteResearch.researchPhone) {
+  if (remoteName && remotePhone) {
     if (window.ephremAccountUI) {
       window.ephremAccountUI.applyProfile({
-        name: remoteResearch.researchName,
-        phone: remoteResearch.researchPhone,
-        submittedAt: new Date().toISOString(),
+        name: remoteName,
+        phone: remotePhone,
+        submittedAt: nowIso,
       });
     }
   } else if (
@@ -9389,99 +9399,87 @@ async function upsertUserProfile(user) {
     String(localProfile.name).trim().length >= 2 &&
     String(localProfile.phone).trim().length >= 7
   ) {
-    await updateDoc(ref, {
-      researchName: String(localProfile.name).trim().slice(0, 120),
-      researchPhone: String(localProfile.phone).trim().slice(0, 30),
-      researchOptIn: true,
-      updatedAt: serverTimestamp(),
-    });
+    await supabase
+      .from('profiles')
+      .update({
+        research_name: String(localProfile.name).trim().slice(0, 120),
+        research_phone: String(localProfile.phone).trim().slice(0, 30),
+        research_opt_in: true,
+      })
+      .eq('id', uid);
   }
 }
 
 async function hydrateUserMarks(user) {
-  if (!user || !user.uid || !user.emailVerified || isEmbeddedInStudio()) return;
+  if (!user || !user.id || isEmbeddedInStudio()) return;
   try {
-    const q = query(
-      collection(db, 'users', user.uid, 'examMarks'),
-      where('ownerId', '==', user.uid),
-      limit(10)
-    );
-    const snap = await getDocs(q);
-    snap.forEach((docSnap) => {
-      const data = docSnap.data();
-      if (!data || !COURSE_IDS.includes(data.courseId)) return;
-      const answers = sanitizeAnswersMap(data.answers);
+    const { data, error } = await supabase
+      .from('exam_marks')
+      .select('course_id, answers')
+      .eq('user_id', user.id)
+      .limit(10);
+    if (error || !data) return;
+    data.forEach((row) => {
+      if (!row || !COURSE_IDS.includes(row.course_id)) return;
       window.postMessage(
         {
           type: 'EPHREM_HYDRATE_EXAM',
-          courseId: data.courseId,
-          answers,
+          courseId: row.course_id,
+          answers: sanitizeAnswersMap(row.answers),
         },
         '*'
       );
     });
   } catch (err) {
-    // Non-fatal if offline or no saved marks yet
+    // Non-fatal
   }
 }
 
 async function saveVisitorProfileIfSignedIn(name, phone) {
-  if (isEmbeddedInStudio() || !currentUser || !currentUser.emailVerified) return;
+  if (isEmbeddedInStudio() || !currentUser || !currentUser.id) return;
   const cleanName = String(name || '').trim().slice(0, 120);
   const cleanPhone = String(phone || '').trim().slice(0, 30);
   if (cleanName.length < 2 || cleanPhone.length < 7) return;
   try {
-    await updateDoc(doc(db, 'users', currentUser.uid), {
-      researchName: cleanName,
-      researchPhone: cleanPhone,
-      researchOptIn: true,
-      updatedAt: serverTimestamp(),
-    });
+    await supabase
+      .from('profiles')
+      .update({
+        research_name: cleanName,
+        research_phone: cleanPhone,
+        research_opt_in: true,
+      })
+      .eq('id', currentUser.id);
   } catch (err) {
-    console.warn('Could not sync visitor profile to Firestore:', err);
+    console.warn('Could not sync visitor profile to Supabase:', err);
   }
 }
 
 async function saveExamMarkIfSignedIn(payload) {
-  if (isEmbeddedInStudio() || !currentUser || !currentUser.emailVerified) return;
+  if (isEmbeddedInStudio() || !currentUser || !currentUser.id) return;
   const courseId = payload && payload.courseId;
   if (!COURSE_IDS.includes(courseId)) return;
-  const uid = currentUser.uid;
   const totalQuestions = Math.max(1, Math.min(100, Math.round(Number(payload.totalQuestions) || 100)));
   const answeredCount = Math.max(0, Math.min(totalQuestions, Math.round(Number(payload.answeredCount) || 0)));
   const correctCount = Math.max(0, Math.min(answeredCount, Math.round(Number(payload.correctCount) || 0)));
   const percentage = Math.round((correctCount / totalQuestions) * 1000) / 10;
   const courseTitle = clampNonEmpty(payload.courseTitle || COURSE_LABELS[courseId], COURSE_LABELS[courseId], 120);
   const answers = sanitizeAnswersMap(payload.answers || {});
-  const ref = doc(db, 'users', uid, 'examMarks', courseId);
   try {
-    const existingSnap = await getDoc(ref);
-    if (existingSnap.exists()) {
-      await updateDoc(ref, {
-        courseTitle,
-        answeredCount,
-        correctCount,
-        totalQuestions,
+    await supabase.from('exam_marks').upsert(
+      {
+        user_id: currentUser.id,
+        course_id: courseId,
+        course_title: courseTitle,
+        total_questions: totalQuestions,
+        answered_count: answeredCount,
+        correct_count: correctCount,
         percentage,
         answers,
-        updatedAt: serverTimestamp(),
-      });
-    } else {
-      await setDoc(ref, {
-        ownerId: uid,
-        courseId,
-        courseTitle,
-        answeredCount,
-        correctCount,
-        totalQuestions,
-        percentage,
-        answers,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      });
-    }
+      },
+      { onConflict: 'user_id,course_id' }
+    );
   } catch (err) {
-    console.warn('Could not save exam progress to Firestore:', err);
+    console.warn('Could not save exam progress to Supabase:', err);
   }
 }
 
@@ -9491,53 +9489,60 @@ async function loadParticipants() {
     participantsData = [];
     return;
   }
-  const [usersSnap, marksSnap] = await Promise.all([
-    p.canViewUsers ? getDocs(query(collection(db, 'users'), limit(250))) : Promise.resolve(null),
+  const [profilesRes, marksRes] = await Promise.all([
+    p.canViewUsers
+      ? supabase
+          .from('profiles')
+          .select('id, display_name, email, research_name, research_phone, research_opt_in, updated_at, last_login_at')
+          .order('last_login_at', { ascending: false })
+          .limit(250)
+      : Promise.resolve({ data: null, error: null }),
     p.canViewQuizProgress
-      ? getDocs(query(collectionGroup(db, 'examMarks'), limit(750)))
-      : Promise.resolve(null),
+      ? supabase
+          .from('exam_marks')
+          .select('user_id, course_id, course_title, answered_count, correct_count, total_questions, percentage, answers, updated_at')
+          .limit(750)
+      : Promise.resolve({ data: null, error: null }),
   ]);
 
+  if (profilesRes.error) throw profilesRes.error;
+  if (marksRes.error) throw marksRes.error;
+
   const marksByUid = new Map();
-  if (marksSnap) {
-    marksSnap.forEach((docSnap) => {
-      const data = docSnap.data();
-      const ownerId = typeof data.ownerId === 'string' ? data.ownerId : '';
-      const cid = typeof data.courseId === 'string' ? data.courseId : '';
-      if (!ownerId || !COURSE_IDS.includes(cid)) return;
-      const rec = {
-        courseId: cid,
-        courseTitle: typeof data.courseTitle === 'string' ? data.courseTitle : COURSE_LABELS[cid],
-        answeredCount: typeof data.answeredCount === 'number' ? data.answeredCount : 0,
-        correctCount: typeof data.correctCount === 'number' ? data.correctCount : 0,
-        totalQuestions: typeof data.totalQuestions === 'number' ? data.totalQuestions : 100,
-        percentage: typeof data.percentage === 'number' ? data.percentage : 0,
-        answers: sanitizeAnswersMap(data.answers),
-        updatedAtMs: data.updatedAt instanceof Timestamp ? data.updatedAt.toMillis() : 0,
-      };
-      const existing = marksByUid.get(ownerId) || {};
-      existing[cid] = rec;
-      marksByUid.set(ownerId, existing);
-    });
-  }
+  (marksRes.data || []).forEach((row) => {
+    const uid = typeof row.user_id === 'string' ? row.user_id : '';
+    const cid = typeof row.course_id === 'string' ? row.course_id : '';
+    if (!uid || !COURSE_IDS.includes(cid)) return;
+    const existing = marksByUid.get(uid) || {};
+    existing[cid] = {
+      courseId: cid,
+      courseTitle: typeof row.course_title === 'string' ? row.course_title : COURSE_LABELS[cid],
+      answeredCount: Number(row.answered_count) || 0,
+      correctCount: Number(row.correct_count) || 0,
+      totalQuestions: Number(row.total_questions) || 100,
+      percentage: Number(row.percentage) || 0,
+      answers: sanitizeAnswersMap(row.answers),
+      updatedAtMs: toMs(row.updated_at),
+    };
+    marksByUid.set(uid, existing);
+  });
 
   const out = [];
-  if (usersSnap) {
-    usersSnap.forEach((docSnap) => {
-      const data = docSnap.data();
-      const uid = typeof data.uid === 'string' ? data.uid : docSnap.id;
+  if (profilesRes.data) {
+    profilesRes.data.forEach((row) => {
+      const uid = String(row.id);
       const userMarks = marksByUid.get(uid) || {};
       const totalAnswered = COURSE_IDS.reduce((s, cid) => s + (userMarks[cid] ? userMarks[cid].answeredCount : 0), 0);
       const totalCorrect = COURSE_IDS.reduce((s, cid) => s + (userMarks[cid] ? userMarks[cid].correctCount : 0), 0);
       out.push({
         uid,
-        displayName: typeof data.displayName === 'string' ? data.displayName : 'Ephrem Learner',
-        email: typeof data.email === 'string' ? data.email : '',
-        researchName: typeof data.researchName === 'string' ? data.researchName : '',
-        researchPhone: typeof data.researchPhone === 'string' ? data.researchPhone : '',
-        researchOptIn: data.researchOptIn === true,
-        lastLoginAtMs: data.lastLoginAt instanceof Timestamp ? data.lastLoginAt.toMillis() : 0,
-        updatedAtMs: data.updatedAt instanceof Timestamp ? data.updatedAt.toMillis() : 0,
+        displayName: typeof row.display_name === 'string' ? row.display_name : 'Ephrem Learner',
+        email: typeof row.email === 'string' ? row.email : '',
+        researchName: typeof row.research_name === 'string' ? row.research_name : '',
+        researchPhone: typeof row.research_phone === 'string' ? row.research_phone : '',
+        researchOptIn: row.research_opt_in === true,
+        lastLoginAtMs: toMs(row.last_login_at),
+        updatedAtMs: toMs(row.updated_at),
         examMarks: userMarks,
         totalAnswered,
         totalCorrect,
@@ -9572,21 +9577,26 @@ async function loadParticipants() {
 }
 
 async function loadAdmins() {
-  const snap = await getDocs(query(collection(db, 'admins'), limit(100)));
-  const out = [];
-  snap.forEach((docSnap) => {
-    const d = docSnap.data();
-    out.push({
-      email: typeof d.email === 'string' ? d.email : docSnap.id,
-      label: typeof d.label === 'string' ? d.label : 'Admin',
-      enabled: d.enabled === true,
-      permissions: normalizePermissions(d.permissions),
-      addedByEmail: typeof d.addedByEmail === 'string' ? d.addedByEmail : SUPER_ADMIN_EMAIL,
-      createdAtMs: d.createdAt instanceof Timestamp ? d.createdAt.toMillis() : 0,
-    });
-  });
-  out.sort((a, b) => b.createdAtMs - a.createdAtMs);
-  adminsData = out;
+  const { data, error } = await supabase
+    .from('admins')
+    .select('email, label, enabled, can_view_users, can_view_quiz_progress, can_export_csv, can_add_admins, can_edit_permissions, added_by_email, created_at')
+    .order('created_at', { ascending: false })
+    .limit(100);
+  if (error) throw error;
+  adminsData = (data || []).map((row) => ({
+    email: String(row.email),
+    label: typeof row.label === 'string' ? row.label : 'Admin',
+    enabled: row.enabled === true,
+    permissions: {
+      canViewUsers: row.can_view_users === true,
+      canViewQuizProgress: row.can_view_quiz_progress === true,
+      canExportCsv: row.can_export_csv === true,
+      canAddAdmins: row.can_add_admins === true,
+      canEditPermissions: row.can_edit_permissions === true,
+    },
+    addedByEmail: typeof row.added_by_email === 'string' ? row.added_by_email : SUPER_ADMIN_EMAIL,
+    createdAtMs: toMs(row.created_at),
+  }));
 }
 
 function getFilteredParticipants() {
@@ -9745,7 +9755,7 @@ function renderAdmins() {
   if (!listEl) return;
 
   if (!adminsData.length) {
-    listEl.innerHTML = '<div class="adm-empty">No delegated admins added yet. Use the form above to authorize another Google email.</div>';
+    listEl.innerHTML = '<div class="adm-empty">No delegated admins added yet. Use the form above to authorize another email address.</div>';
     return;
   }
 
@@ -9823,7 +9833,8 @@ function renderAdmins() {
       armedRemoveEmail = null;
       btn.disabled = true;
       try {
-        await deleteDoc(doc(db, 'admins', normEmail(email)));
+        const { error } = await supabase.from('admins').delete().eq('email', normEmail(email));
+        if (error) throw error;
         setBanner('Removed admin account ' + email + '.', 'success');
         await loadAdmins();
         renderAdmins();
@@ -9840,21 +9851,20 @@ function renderAdmins() {
       if (!email) return;
       const fd = new FormData(form);
       const label = clampNonEmpty(fd.get('label') || 'Admin', 'Admin', 120);
-      const enabled = fd.get('enabled') === 'on';
-      const permissions = {
-        canViewUsers: fd.get('canViewUsers') === 'on',
-        canViewQuizProgress: fd.get('canViewQuizProgress') === 'on',
-        canExportCsv: fd.get('canExportCsv') === 'on',
-        canAddAdmins: fd.get('canAddAdmins') === 'on',
-        canEditPermissions: fd.get('canEditPermissions') === 'on',
-      };
       try {
-        await updateDoc(doc(db, 'admins', normEmail(email)), {
-          label,
-          enabled,
-          permissions,
-          updatedAt: serverTimestamp(),
-        });
+        const { error } = await supabase
+          .from('admins')
+          .update({
+            label,
+            enabled: fd.get('enabled') === 'on',
+            can_view_users: fd.get('canViewUsers') === 'on',
+            can_view_quiz_progress: fd.get('canViewQuizProgress') === 'on',
+            can_export_csv: fd.get('canExportCsv') === 'on',
+            can_add_admins: fd.get('canAddAdmins') === 'on',
+            can_edit_permissions: fd.get('canEditPermissions') === 'on',
+          })
+          .eq('email', normEmail(email));
+        if (error) throw error;
         editingAdminEmail = null;
         setBanner('Updated permissions for ' + email + '.', 'success');
         await loadAdmins();
@@ -9960,7 +9970,7 @@ async function refreshAdminData() {
     renderParticipants();
     renderAdmins();
   } catch (err) {
-    setBanner(err && err.message ? err.message : 'Could not load admin data from Firestore.', 'error');
+    setBanner(err && err.message ? err.message : 'Could not load admin data from Supabase.', 'error');
   } finally {
     if (btn) {
       btn.disabled = false;
@@ -9972,7 +9982,7 @@ async function refreshAdminData() {
 function openAdminConsole(section) {
   if (!currentAccess.isAdmin) {
     if (window.ephremAccountUI) {
-      window.ephremAccountUI.setAdminStatus('Please sign in with an authorized Google admin account first.', false);
+      window.ephremAccountUI.setAdminStatus('Please sign in with an authorized admin account first.', false);
     }
     return;
   }
@@ -9995,54 +10005,51 @@ function closeAdminConsole() {
   if (overlay) overlay.classList.remove('open');
 }
 
+function setAuthMode(mode) {
+  authMode = mode === 'signup' ? 'signup' : 'signin';
+  const tabIn = document.getElementById('supaTabSignIn');
+  const tabUp = document.getElementById('supaTabSignUp');
+  const nameField = document.getElementById('supaNameField');
+  const title = document.getElementById('supabaseAuthTitle');
+  const submit = document.getElementById('supaAuthSubmit');
+  const pw = document.getElementById('supaAuthPassword');
+  if (tabIn) {
+    tabIn.classList.toggle('active', authMode === 'signin');
+    tabIn.setAttribute('aria-selected', String(authMode === 'signin'));
+  }
+  if (tabUp) {
+    tabUp.classList.toggle('active', authMode === 'signup');
+    tabUp.setAttribute('aria-selected', String(authMode === 'signup'));
+  }
+  if (nameField) nameField.classList.toggle('account-hidden', authMode !== 'signup');
+  if (title) title.textContent = authMode === 'signin' ? 'Sign In to Website' : 'Create Website Account';
+  if (submit) submit.textContent = authMode === 'signin' ? 'Sign In' : 'Create Account';
+  if (pw) pw.setAttribute('autocomplete', authMode === 'signin' ? 'current-password' : 'new-password');
+  setAuthStatus('', false);
+}
+
+function openAuthOverlay() {
+  if (window.ephremAccountUI) window.ephremAccountUI.closeAccountInfo();
+  const overlay = document.getElementById('supabaseAuthOverlay');
+  if (!overlay) return;
+  setAuthMode('signin');
+  overlay.classList.add('open');
+  const emailEl = document.getElementById('supaAuthEmail');
+  if (emailEl) window.setTimeout(() => emailEl.focus(), 60);
+}
+
+function closeAuthOverlay() {
+  const overlay = document.getElementById('supabaseAuthOverlay');
+  if (overlay) overlay.classList.remove('open');
+}
+
 async function handleStandaloneSignIn() {
-  if (window.location.protocol === 'file:') {
-    if (window.ephremAccountUI) {
-      window.ephremAccountUI.setAdminStatus(
-        'Google Admin login cannot run from a local file:// path. Host this website on HTTPS or open it on http://localhost (and authorize that domain in Firebase Authentication → Settings → Authorized domains).',
-        false
-      );
-    }
-    return;
-  }
-  if (window.ephremAccountUI) {
-    window.ephremAccountUI.setAdminStatus('Opening Google Sign-In popup…', true);
-  }
-  try {
-    const cred = await signInWithPopup(auth, googleProvider);
-    const user = cred.user;
-    currentUser = user;
-    await upsertUserProfile(user);
-    profileSyncedUid = user.uid;
-    currentAccess = await resolveAdminAccess(user);
-    if (window.ephremAccountUI) {
-      window.ephremAccountUI.setStandaloneContext(currentAccess);
-    }
-    void hydrateUserMarks(user);
-    if (currentAccess.isAdmin) {
-      if (window.ephremAccountUI) {
-        window.ephremAccountUI.setAdminStatus('Signed in as ' + currentAccess.email + '. Opening Admin Dashboard…', true);
-        window.ephremAccountUI.closeAccountInfo();
-      }
-      openAdminConsole('participants');
-    } else if (window.ephremAccountUI) {
-      window.ephremAccountUI.setAdminStatus(
-        'Signed in as ' +
-          (user.email || 'your Google account') +
-          '. Your quiz progress now syncs to the cloud, but this email does not have Admin access yet. Click Log Out to switch to an authorized admin email.',
-        false
-      );
-    }
-  } catch (err) {
-    if (window.ephremAccountUI) {
-      window.ephremAccountUI.setAdminStatus(formatAuthError(err), false);
-    }
-  }
+  openAuthOverlay();
 }
 
 async function handleStandaloneSignOut() {
   try {
-    await signOut(auth);
+    await supabase.auth.signOut();
   } catch (err) {}
   currentUser = null;
   profileSyncedUid = null;
@@ -10057,10 +10064,96 @@ async function handleStandaloneSignOut() {
     permissions: Object.assign({}, EMPTY_PERMS),
   };
   closeAdminConsole();
+  closeAuthOverlay();
   if (window.ephremAccountUI) {
     window.ephremAccountUI.setStandaloneContext(currentAccess);
     window.ephremAccountUI.setAdminStatus('You have been logged out.', true);
   }
+}
+
+// Wire Supabase Email + Password modal
+const supaOverlay = document.getElementById('supabaseAuthOverlay');
+if (supaOverlay) {
+  supaOverlay.addEventListener('click', (ev) => {
+    if (ev.target === supaOverlay) closeAuthOverlay();
+  });
+}
+const supaTabIn = document.getElementById('supaTabSignIn');
+if (supaTabIn) supaTabIn.addEventListener('click', () => setAuthMode('signin'));
+const supaTabUp = document.getElementById('supaTabSignUp');
+if (supaTabUp) supaTabUp.addEventListener('click', () => setAuthMode('signup'));
+const supaCancel = document.getElementById('supaAuthCancel');
+if (supaCancel) supaCancel.addEventListener('click', closeAuthOverlay);
+
+const supaForm = document.getElementById('supabaseAuthForm');
+if (supaForm) {
+  supaForm.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const emailEl = document.getElementById('supaAuthEmail');
+    const pwEl = document.getElementById('supaAuthPassword');
+    const nameEl = document.getElementById('supaAuthName');
+    const submitBtn = document.getElementById('supaAuthSubmit');
+    const email = normEmail(emailEl ? emailEl.value : '');
+    const password = String(pwEl ? pwEl.value : '');
+    const fullName = clampNonEmpty(nameEl ? nameEl.value : '', email.split('@')[0] || 'Ephrem Learner', 120);
+    if (!EMAIL_KEY_PATTERN.test(email)) {
+      setAuthStatus('Please enter a valid email address.', false);
+      return;
+    }
+    if (password.length < 6) {
+      setAuthStatus('Password must be at least 6 characters.', false);
+      return;
+    }
+    if (submitBtn) submitBtn.disabled = true;
+    setAuthStatus(authMode === 'signin' ? 'Signing in…' : 'Creating account…', true);
+    try {
+      if (authMode === 'signup') {
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: { data: { full_name: fullName } },
+        });
+        if (error) throw error;
+        if (!data.session) {
+          setAuthStatus('Account created! Check your email to confirm it, then switch to Sign In.', true);
+          setAuthMode('signin');
+          return;
+        }
+        currentUser = data.user;
+      } else {
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        currentUser = data.user;
+      }
+
+      if (currentUser) {
+        await upsertUserProfile(currentUser);
+        profileSyncedUid = currentUser.id;
+        currentAccess = await resolveAdminAccess(currentUser);
+        if (window.ephremAccountUI) {
+          window.ephremAccountUI.setStandaloneContext(currentAccess);
+        }
+        void hydrateUserMarks(currentUser);
+        closeAuthOverlay();
+        if (currentAccess.isAdmin) {
+          openAdminConsole('participants');
+        } else if (window.ephremAccountUI) {
+          window.ephremAccountUI.setAdminStatus(
+            'Signed in as ' +
+              (currentUser.email || 'user') +
+              '. Your quiz progress now syncs to Supabase, but this email does not have Admin access yet.',
+            false
+          );
+          const info = document.getElementById('accountInfoOverlay');
+          if (info) info.classList.add('open');
+        }
+      }
+    } catch (err) {
+      setAuthStatus(formatAuthError(err), false);
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
 }
 
 // Wire Admin Console controls
@@ -10104,37 +10197,33 @@ if (admAddForm) {
     const cleanEmail = normEmail(emailEl ? emailEl.value : '');
     const label = clampNonEmpty(labelEl ? labelEl.value : '', 'Admin', 120);
     if (!cleanEmail || !EMAIL_KEY_PATTERN.test(cleanEmail)) {
-      setBanner('Please enter a valid Google email address.', 'error');
+      setBanner('Please enter a valid email address.', 'error');
       return;
     }
     if (cleanEmail === SUPER_ADMIN_EMAIL) {
       setBanner('This email is already the primary super admin.', 'error');
       return;
     }
-    const permissions = {
-      canViewUsers: Boolean(document.getElementById('admNewPermUsers')?.checked),
-      canViewQuizProgress: Boolean(document.getElementById('admNewPermProgress')?.checked),
-      canExportCsv: Boolean(document.getElementById('admNewPermCsv')?.checked),
-      canAddAdmins: Boolean(document.getElementById('admNewPermAdd')?.checked),
-      canEditPermissions: Boolean(document.getElementById('admNewPermEdit')?.checked),
-    };
     if (submitBtn) submitBtn.disabled = true;
     try {
-      const ref = doc(db, 'admins', cleanEmail);
-      const existingSnap = await getDoc(ref);
-      if (existingSnap.exists()) {
-        setBanner('This email is already listed as an admin. Edit their permissions below.', 'error');
-        return;
-      }
-      await setDoc(ref, {
+      const { error } = await supabase.from('admins').insert({
         email: cleanEmail,
         label,
         enabled: true,
-        permissions,
-        addedByEmail: normEmail(currentUser.email),
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
+        can_view_users: Boolean(document.getElementById('admNewPermUsers')?.checked),
+        can_view_quiz_progress: Boolean(document.getElementById('admNewPermProgress')?.checked),
+        can_export_csv: Boolean(document.getElementById('admNewPermCsv')?.checked),
+        can_add_admins: Boolean(document.getElementById('admNewPermAdd')?.checked),
+        can_edit_permissions: Boolean(document.getElementById('admNewPermEdit')?.checked),
+        added_by_email: normEmail(currentUser.email),
       });
+      if (error) {
+        if (error.code === '23505') {
+          setBanner('This email is already listed as an admin. Edit their permissions below.', 'error');
+          return;
+        }
+        throw error;
+      }
       if (emailEl) emailEl.value = '';
       if (labelEl) labelEl.value = '';
       setBanner('Added admin account ' + cleanEmail + '.', 'success');
@@ -10149,14 +10238,16 @@ if (admAddForm) {
 }
 
 document.addEventListener('keydown', (ev) => {
-  if (ev.key === 'Escape' && admOverlay && admOverlay.classList.contains('open')) {
-    closeAdminConsole();
+  if (ev.key === 'Escape') {
+    if (admOverlay && admOverlay.classList.contains('open')) closeAdminConsole();
+    else if (supaOverlay && supaOverlay.classList.contains('open')) closeAuthOverlay();
   }
 });
 
-// Keep account UI synced with persisted standalone Google session
-onAuthStateChanged(auth, async (user) => {
+// Keep UI synced with persisted Supabase session
+async function syncSession(session) {
   if (isEmbeddedInStudio()) return;
+  const user = session ? session.user : null;
   currentUser = user;
   if (!user) {
     profileSyncedUid = null;
@@ -10172,9 +10263,9 @@ onAuthStateChanged(auth, async (user) => {
     return;
   }
   try {
-    if (profileSyncedUid !== user.uid) {
+    if (profileSyncedUid !== user.id) {
       await upsertUserProfile(user);
-      profileSyncedUid = user.uid;
+      profileSyncedUid = user.id;
       void hydrateUserMarks(user);
     }
     currentAccess = await resolveAdminAccess(user);
@@ -10188,9 +10279,12 @@ onAuthStateChanged(auth, async (user) => {
       permissions: Object.assign({}, EMPTY_PERMS),
     };
   }
-  if (window.ephremAccountUI) {
-    window.ephremAccountUI.setStandaloneContext(currentAccess);
-  }
+  if (window.ephremAccountUI) window.ephremAccountUI.setStandaloneContext(currentAccess);
+}
+
+supabase.auth.getSession().then(({ data }) => syncSession(data.session));
+supabase.auth.onAuthStateChange((_event, session) => {
+  void syncSession(session);
 });
 
 window.ephremStandaloneAuth = {
