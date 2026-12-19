@@ -2132,6 +2132,10 @@ html[data-theme="dark"] .account-signout-btn{border-color:#f87171;color:#fca5a5}
           <button class="adm-btn adm-btn-primary account-hidden" id="admExportCsvBtn" type="button">Export CSV</button>
         </div>
         <div class="adm-list" id="admParticipantsList"></div>
+        <div id="admGuestsWrapper" class="account-hidden" style="margin-top:18px">
+          <h3 style="font:700 15px/1.3 'Fraunces',Georgia,serif;margin:0 0 8px;color:inherit">Guest Popup Submissions (Not Signed In)</h3>
+          <div class="adm-list" id="admGuestsList"></div>
+        </div>
       </div>
 
       <!-- Admins & Permissions Section -->
@@ -9088,8 +9092,10 @@ window.setTimeout(function(){
     try {
       if(hasStudioParent && window.parent && window.parent!==window){
         window.parent.postMessage({type:'EPHREM_VISITOR_PROFILE_SAVED',name:name,phone:phone},'*');
+      } else if(window.ephremStandaloneAuth && typeof window.ephremStandaloneAuth.saveVisitorSubmission==='function'){
+        void window.ephremStandaloneAuth.saveVisitorSubmission(name,phone);
       } else if(window.ephremStandaloneAuth && typeof window.ephremStandaloneAuth.saveVisitorProfileIfSignedIn==='function'){
-        window.ephremStandaloneAuth.saveVisitorProfileIfSignedIn(name,phone);
+        void window.ephremStandaloneAuth.saveVisitorProfileIfSignedIn(name,phone);
       }
     } catch(e){}
 
@@ -9187,10 +9193,12 @@ let authMode = 'signin';
 let activeTab = 'participants';
 let activeFilter = 'all';
 let participantsData = [];
+let guestSubmissionsData = [];
 let adminsData = [];
 const expandedUsers = new Set();
 let editingAdminEmail = null;
 let armedRemoveEmail = null;
+let armedRemoveGuestId = null;
 let profileSyncedUid = null;
 
 function esc(str) {
@@ -9435,6 +9443,82 @@ async function hydrateUserMarks(user) {
   }
 }
 
+const VISITOR_KEY_STORAGE = 'ephrem_visitor_key_v1';
+
+function getOrCreateVisitorKey() {
+  try {
+    const existing = window.localStorage.getItem(VISITOR_KEY_STORAGE);
+    if (existing && existing.length >= 4 && existing.length <= 80) return existing;
+    const generated =
+      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID()
+        : 'v_' + Date.now() + '_' + Math.random().toString(36).slice(2, 12);
+    window.localStorage.setItem(VISITOR_KEY_STORAGE, generated);
+    return generated;
+  } catch (err) {
+    return 'v_' + Date.now() + '_' + Math.random().toString(36).slice(2, 12);
+  }
+}
+
+async function saveVisitorSubmission(name, phone) {
+  if (isEmbeddedInStudio()) return;
+  const cleanName = String(name || '').trim().slice(0, 120);
+  const cleanPhone = String(phone || '').trim().slice(0, 30);
+  if (cleanName.length < 2 || cleanPhone.length < 7) return;
+  if (currentUser && currentUser.id) {
+    await saveVisitorProfileIfSignedIn(cleanName, cleanPhone);
+    return;
+  }
+  try {
+    const { error } = await supabase.from('visitor_submissions').insert({
+      visitor_key: getOrCreateVisitorKey(),
+      name: cleanName,
+      phone: cleanPhone,
+      source: 'website_popup',
+    });
+    if (error) console.warn('Could not save guest submission to Supabase:', error.message);
+  } catch (err) {
+    console.warn('Could not save guest submission to Supabase:', err);
+  }
+}
+
+async function loadGuestSubmissions() {
+  const p = currentAccess.permissions || EMPTY_PERMS;
+  if (!p.canViewUsers) {
+    guestSubmissionsData = [];
+    return;
+  }
+  const { data, error } = await supabase
+    .from('visitor_submissions')
+    .select('id, visitor_key, name, phone, source, submitted_at')
+    .order('submitted_at', { ascending: false })
+    .limit(250);
+  if (error) {
+    const msg = (error.message || '').toLowerCase();
+    if (msg.includes('visitor_submissions') && (msg.includes('does not exist') || msg.includes('schema cache'))) {
+      guestSubmissionsData = [];
+      return;
+    }
+    throw error;
+  }
+  const seen = new Set();
+  const deduped = [];
+  (data || []).forEach((row) => {
+    const key = String(row.visitor_key || row.id);
+    if (seen.has(key)) return;
+    seen.add(key);
+    deduped.push({
+      id: String(row.id),
+      visitorKey: key,
+      name: typeof row.name === 'string' ? row.name : 'Visitor',
+      phone: typeof row.phone === 'string' ? row.phone : '',
+      source: typeof row.source === 'string' ? row.source : 'website_popup',
+      submittedAtMs: toMs(row.submitted_at),
+    });
+  });
+  guestSubmissionsData = deduped;
+}
+
 async function saveVisitorProfileIfSignedIn(name, phone) {
   if (isEmbeddedInStudio() || !currentUser || !currentUser.id) return;
   const cleanName = String(name || '').trim().slice(0, 120);
@@ -9616,6 +9700,72 @@ function getFilteredParticipants() {
   });
 }
 
+function getFilteredGuests() {
+  if (activeFilter === 'active') return [];
+  const term = String((document.getElementById('admSearchInput') && document.getElementById('admSearchInput').value) || '')
+    .trim()
+    .toLowerCase();
+  return guestSubmissionsData.filter((g) => {
+    if (!term) return true;
+    return g.name.toLowerCase().includes(term) || g.phone.toLowerCase().includes(term);
+  });
+}
+
+function renderGuestSubmissions() {
+  const wrap = document.getElementById('admGuestsWrapper');
+  const listEl = document.getElementById('admGuestsList');
+  if (!wrap || !listEl) return;
+  const guests = getFilteredGuests();
+  if (!currentAccess.permissions.canViewUsers || !guests.length) {
+    wrap.classList.add('account-hidden');
+    listEl.innerHTML = '';
+    return;
+  }
+  wrap.classList.remove('account-hidden');
+  const canDelete = currentAccess.permissions.canAddAdmins;
+  listEl.innerHTML = guests
+    .map((g) => {
+      const isArmed = armedRemoveGuestId === g.id;
+      return (
+        '<article class="adm-card">' +
+        '<div class="adm-card-top">' +
+        '<div>' +
+        '<div class="adm-card-name">' + esc(g.name) + ' <span class="adm-status-tag">Guest Popup</span></div>' +
+        '<div class="adm-card-meta">Phone: <strong>' + esc(g.phone) + '</strong> · Not signed in · Submitted: ' + esc(formatDate(g.submittedAtMs)) + '</div>' +
+        '</div>' +
+        (canDelete
+          ? '<button class="adm-btn adm-btn-danger" type="button" data-remove-guest="' + esc(g.id) + '">' + (isArmed ? 'Confirm Remove' : 'Remove') + '</button>'
+          : '') +
+        '</div>' +
+        '</article>'
+      );
+    })
+    .join('');
+
+  listEl.querySelectorAll('[data-remove-guest]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const id = btn.getAttribute('data-remove-guest');
+      if (!id) return;
+      if (armedRemoveGuestId !== id) {
+        armedRemoveGuestId = id;
+        renderGuestSubmissions();
+        return;
+      }
+      armedRemoveGuestId = null;
+      btn.disabled = true;
+      try {
+        const { error } = await supabase.from('visitor_submissions').delete().eq('id', id);
+        if (error) throw error;
+        guestSubmissionsData = guestSubmissionsData.filter((item) => item.id !== id);
+        renderParticipants();
+        setBanner('Removed guest submission.', 'success');
+      } catch (err) {
+        setBanner(err && err.message ? err.message : 'Could not remove guest submission.', 'error');
+      }
+    });
+  });
+}
+
 function renderParticipants() {
   const totalEl = document.getElementById('admStatTotal');
   const optEl = document.getElementById('admStatOptIn');
@@ -9624,12 +9774,14 @@ function renderParticipants() {
   const listEl = document.getElementById('admParticipantsList');
   if (!listEl) return;
 
-  const optInCount = participantsData.filter((p) => p.researchOptIn || (p.researchName && p.researchPhone)).length;
+  const optInCount =
+    participantsData.filter((p) => p.researchOptIn || (p.researchName && p.researchPhone)).length +
+    guestSubmissionsData.length;
   const totalAns = participantsData.reduce((s, p) => s + p.totalAnswered, 0);
   const avgScore = participantsData.length
     ? Math.round((participantsData.reduce((s, p) => s + p.overallPercentage, 0) / participantsData.length) * 10) / 10
     : 0;
-  if (totalEl) totalEl.textContent = String(participantsData.length);
+  if (totalEl) totalEl.textContent = String(participantsData.length + guestSubmissionsData.length);
   if (optEl) optEl.textContent = String(optInCount);
   if (ansEl) ansEl.textContent = String(totalAns);
   if (avgEl) avgEl.textContent = avgScore + '%';
@@ -9639,13 +9791,17 @@ function renderParticipants() {
     csvBtn.classList.toggle('account-hidden', !currentAccess.permissions.canExportCsv);
   }
 
+  renderGuestSubmissions();
+
   const rows = getFilteredParticipants();
   if (!currentAccess.permissions.canViewUsers && !currentAccess.permissions.canViewQuizProgress) {
     listEl.innerHTML = '<div class="adm-empty">Your admin role does not currently have View Users or View Quiz Progress permissions enabled.</div>';
     return;
   }
   if (!rows.length) {
-    listEl.innerHTML = '<div class="adm-empty">No matching participants found yet.</div>';
+    listEl.innerHTML = guestSubmissionsData.length
+      ? '<div class="adm-empty">No signed-in accounts match this filter yet—guest popup submissions are listed below.</div>'
+      : '<div class="adm-empty">No matching participants found yet.</div>';
     return;
   }
 
@@ -9926,6 +10082,28 @@ function exportCsv() {
         .join(',')
     );
   });
+  getFilteredGuests().forEach((g) => {
+    lines.push(
+      [
+        'Guest (Popup only)',
+        g.name,
+        g.phone,
+        '',
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        '0%',
+        formatDate(g.submittedAtMs),
+      ]
+        .map(csvCell)
+        .join(',')
+    );
+  });
   const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -9962,7 +10140,7 @@ async function refreshAdminData() {
   }
   setBanner('', '');
   try {
-    const tasks = [loadParticipants()];
+    const tasks = [loadParticipants(), loadGuestSubmissions()];
     if (currentAccess.permissions.canAddAdmins || currentAccess.permissions.canEditPermissions) {
       tasks.push(loadAdmins());
     }
@@ -10054,6 +10232,7 @@ async function handleStandaloneSignOut() {
   currentUser = null;
   profileSyncedUid = null;
   participantsData = [];
+  guestSubmissionsData = [];
   adminsData = [];
   currentAccess = {
     isSignedIn: false,
@@ -10293,6 +10472,7 @@ window.ephremStandaloneAuth = {
   openAdminConsole,
   closeAdminConsole,
   saveVisitorProfileIfSignedIn,
+  saveVisitorSubmission,
   saveExamMarkIfSignedIn,
   getState: () => Object.assign({}, currentAccess),
 };
