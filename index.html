@@ -1044,6 +1044,97 @@ body { margin: 0; }
 .account-submit,.account-close,.account-edit,.account-admin-btn{border:2px solid #1d2a5a;padding:11px 15px;border-radius:8px;font-weight:800;font-size:12px;cursor:pointer}.account-submit{width:100%;margin-top:18px;background:#1d2a5a;color:white}.account-submit:disabled{opacity:.55;cursor:wait}.account-close,.account-edit{background:transparent;color:#1d2a5a}.account-admin-btn{background:#0f766e;border-color:#0f766e;color:#fff}.account-admin-btn:hover{background:#115e59;border-color:#115e59}.account-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.account-status{font-size:12px;line-height:1.5;margin-top:12px;color:#9b2525;min-height:18px}.account-status.good{color:#166534}.account-detail{padding:12px 13px;margin-top:9px;border:1px dashed #b89555;border-radius:9px;background:#fff9e9;overflow-wrap:anywhere}.account-detail strong{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8b6b34;margin-bottom:4px}.account-detail span{font-size:14px;font-weight:600}
 .account-privacy{font-size:10px;line-height:1.55;color:#687386;margin-top:13px}.account-hidden{display:none!important}
 @media(max-width:560px){.account-bar{top:8px;right:8px;gap:5px}.account-profile,.account-info-btn{font-size:10px;padding:7px 9px;max-width:40vw}.account-dialog{padding:22px}}
+.account-signout-btn{border:1.5px solid #b91c1c;background:transparent;color:#b91c1c;padding:11px 14px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer}
+.account-signout-btn:hover{background:rgba(185,28,28,.08)}
+.adm-overlay{position:fixed;inset:0;z-index:10100;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(11,13,16,.76);backdrop-filter:blur(6px)}
+.adm-overlay.open{display:flex}
+.adm-shell{width:min(1080px,100%);max-height:92vh;display:flex;flex-direction:column;background:#ffffff;color:#111315;border:1px solid #e2e5e9;border-radius:14px;box-shadow:0 28px 70px rgba(11,13,16,.34);overflow:hidden;font-family:'Manrope',system-ui,-apple-system,Arial,sans-serif}
+.adm-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:18px 22px;border-bottom:1px solid #e2e5e9;background:#f8f9fa}
+.adm-title-group h2{font:700 22px/1.2 'Fraunces',Georgia,serif;margin:0;color:#111315}
+.adm-subtitle{font-size:12px;color:#5b6472;margin:4px 0 0;line-height:1.45}
+.adm-header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.adm-btn{border:1px solid #d1d5db;background:#ffffff;color:#111315;padding:7px 12px;border-radius:8px;font:600 12px 'Manrope',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.adm-btn:hover{border-color:#0f766e;color:#0f766e}
+.adm-btn:disabled{opacity:.55;cursor:not-allowed}
+.adm-btn-primary{background:#0f766e;border-color:#0f766e;color:#ffffff}
+.adm-btn-primary:hover{background:#115e59;border-color:#115e59;color:#ffffff}
+.adm-btn-danger{border-color:#dc2626;color:#b91c1c;background:#fff5f5}
+.adm-btn-danger:hover{background:#fee2e2;color:#991b1b;border-color:#b91c1c}
+.adm-tabs{display:flex;align-items:center;gap:4px;padding:0 22px;border-bottom:1px solid #e2e5e9;background:#f8f9fa;overflow-x:auto}
+.adm-tab{position:relative;border:0;background:transparent;color:#5b6472;padding:12px 14px;font:700 12px 'Manrope',system-ui,sans-serif;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent}
+.adm-tab:hover{color:#111315}
+.adm-tab.active{color:#0f766e;border-bottom-color:#0f766e}
+.adm-body{padding:20px 22px;overflow:auto;flex:1 1 auto;background:#ffffff}
+.adm-banner{padding:10px 14px;border-radius:8px;font-size:12px;line-height:1.5;margin-bottom:14px;border:1px solid #e2e5e9;background:#f8f9fa;color:#374151}
+.adm-banner.error{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+.adm-banner.success{background:#f0fdf9;border-color:#99f6e4;color:#115e59}
+.adm-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.adm-stat{border:1px solid #e2e5e9;border-radius:10px;padding:12px 14px;background:#f8f9fa}
+.adm-stat-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#5b6472}
+.adm-stat-value{font:700 22px/1.2 'Fraunces',Georgia,serif;color:#111315;margin-top:4px}
+.adm-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.adm-search{flex:1 1 220px;min-width:180px;padding:9px 12px;border:1px solid #d1d5db;border-radius:8px;font:13px 'Manrope',system-ui,sans-serif;background:#ffffff;color:#111315}
+.adm-search:focus{outline:2px solid rgba(15,118,110,.2);border-color:#0f766e}
+.adm-filter-group{display:inline-flex;border:1px solid #d1d5db;border-radius:8px;overflow:hidden}
+.adm-filter-btn{border:0;border-right:1px solid #d1d5db;background:#ffffff;color:#4b5563;padding:8px 11px;font:600 11px 'Manrope',system-ui,sans-serif;cursor:pointer}
+.adm-filter-btn:last-child{border-right:0}
+.adm-filter-btn.active{background:#0f766e;color:#ffffff}
+.adm-list{display:flex;flex-direction:column;gap:12px}
+.adm-card{border:1px solid #e2e5e9;border-radius:10px;padding:14px 16px;background:#ffffff}
+.adm-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.adm-card-name{font:700 15px/1.3 'Manrope',system-ui,sans-serif;color:#111315}
+.adm-card-meta{font-size:12px;color:#5b6472;margin-top:3px;overflow-wrap:anywhere;line-height:1.5}
+.adm-card-score{text-align:right;min-width:110px}
+.adm-score-num{font:700 18px/1.1 'IBM Plex Mono',ui-monospace,monospace;color:#0f766e}
+.adm-score-sub{font-size:11px;color:#5b6472;margin-top:2px}
+.adm-progress-track{height:6px;width:100%;border-radius:999px;background:#e5e7eb;overflow:hidden;margin:10px 0 12px}
+.adm-progress-fill{height:100%;background:#0f766e;border-radius:999px;transition:width .25s ease}
+.adm-courses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.adm-course-box{border:1px solid #e2e5e9;border-radius:8px;padding:9px 10px;background:#f8f9fa}
+.adm-course-title{font-size:11px;font-weight:700;color:#111315;margin-bottom:3px}
+.adm-course-metrics{font:600 11px 'IBM Plex Mono',ui-monospace,monospace;color:#0f766e}
+.adm-course-detail{font-size:11px;color:#5b6472;margin-top:2px}
+.adm-answers-panel{margin-top:12px;padding-top:12px;border-top:1px dashed #d1d5db}
+.adm-answers-course{margin-bottom:10px}
+.adm-answers-course:last-child{margin-bottom:0}
+.adm-answers-heading{font-size:11px;font-weight:700;color:#111315;margin-bottom:6px}
+.adm-answers-grid{display:flex;flex-wrap:wrap;gap:4px}
+.adm-ans-cell{font:600 10px 'IBM Plex Mono',ui-monospace,monospace;padding:3px 6px;border-radius:5px;border:1px solid #d1d5db;background:#f8f9fa;color:#111315}
+.adm-form-card{border:1px solid #e2e5e9;border-radius:10px;padding:16px;background:#f8f9fa;margin-bottom:16px}
+.adm-form-card h3{font:700 15px/1.3 'Fraunces',Georgia,serif;margin:0 0 10px;color:#111315}
+.adm-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.adm-field label{display:block;font-size:11px;font-weight:700;color:#374151;margin:0 0 4px}
+.adm-field input[type="email"],.adm-field input[type="text"]{width:100%;padding:9px 11px;border:1px solid #d1d5db;border-radius:8px;font:13px 'Manrope',system-ui,sans-serif;background:#ffffff;color:#111315;box-sizing:border-box}
+.adm-perms-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.adm-perm-check{display:flex;align-items:center;gap:7px;font-size:12px;color:#111315;padding:7px 9px;border:1px solid #e2e5e9;border-radius:8px;background:#ffffff;cursor:pointer}
+.adm-perm-check input{margin:0;accent-color:#0f766e}
+.adm-status-tag{display:inline-block;padding:2px 8px;border-radius:6px;font:700 10px 'Manrope',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;border:1px solid #99f6e4;background:#f0fdf9;color:#0f766e;margin-left:6px}
+.adm-status-tag.disabled{border-color:#fecaca;background:#fef2f2;color:#b91c1c}
+.adm-status-tag.super{border-color:#c7d2fe;background:#eef2ff;color:#3730a3}
+.adm-edit-box{margin-top:12px;padding-top:12px;border-top:1px dashed #d1d5db}
+.adm-empty{padding:32px 16px;text-align:center;color:#5b6472;font-size:13px;border:1px dashed #d1d5db;border-radius:10px}
+html[data-theme="dark"] .adm-shell{background:#13161b;color:#f3f4f6;border-color:#242933}
+html[data-theme="dark"] .adm-header,html[data-theme="dark"] .adm-tabs{background:#0b0d10;border-color:#242933}
+html[data-theme="dark"] .adm-title-group h2,html[data-theme="dark"] .adm-card-name,html[data-theme="dark"] .adm-stat-value,html[data-theme="dark"] .adm-course-title,html[data-theme="dark"] .adm-answers-heading,html[data-theme="dark"] .adm-form-card h3{color:#f3f4f6}
+html[data-theme="dark"] .adm-subtitle,html[data-theme="dark"] .adm-stat-label,html[data-theme="dark"] .adm-card-meta,html[data-theme="dark"] .adm-score-sub,html[data-theme="dark"] .adm-course-detail,html[data-theme="dark"] .adm-field label,html[data-theme="dark"] .adm-empty{color:#9ca3af}
+html[data-theme="dark"] .adm-body{background:#13161b}
+html[data-theme="dark"] .adm-btn,html[data-theme="dark"] .adm-search,html[data-theme="dark"] .adm-filter-btn,html[data-theme="dark"] .adm-field input[type="email"],html[data-theme="dark"] .adm-field input[type="text"],html[data-theme="dark"] .adm-perm-check,html[data-theme="dark"] .adm-card{background:#191d24;color:#f3f4f6;border-color:#303642}
+html[data-theme="dark"] .adm-btn-primary{background:#0d9488;border-color:#0d9488;color:#ffffff}
+html[data-theme="dark"] .adm-btn-danger{background:#2a1215;border-color:#7f1d1d;color:#fca5a5}
+html[data-theme="dark"] .adm-stat,html[data-theme="dark"] .adm-course-box,html[data-theme="dark"] .adm-form-card,html[data-theme="dark"] .adm-banner,html[data-theme="dark"] .adm-ans-cell{background:#0b0d10;border-color:#242933;color:#e5e7eb}
+html[data-theme="dark"] .adm-banner.error{background:#2a1215;border-color:#7f1d1d;color:#fca5a5}
+html[data-theme="dark"] .adm-banner.success{background:#042f2e;border-color:#115e59;color:#5eead4}
+html[data-theme="dark"] .adm-tab{color:#9ca3af}
+html[data-theme="dark"] .adm-tab.active{color:#2dd4bf;border-bottom-color:#2dd4bf}
+html[data-theme="dark"] .adm-score-num,html[data-theme="dark"] .adm-course-metrics{color:#2dd4bf}
+html[data-theme="dark"] .adm-progress-track{background:#242933}
+html[data-theme="dark"] .adm-progress-fill{background:#14b8a6}
+html[data-theme="dark"] .adm-status-tag{background:#042f2e;border-color:#115e59;color:#5eead4}
+html[data-theme="dark"] .adm-status-tag.disabled{background:#2a1215;border-color:#7f1d1d;color:#fca5a5}
+html[data-theme="dark"] .adm-status-tag.super{background:#1e1b4b;border-color:#3730a3;color:#c7d2fe}
+html[data-theme="dark"] .account-signout-btn{border-color:#f87171;color:#fca5a5}
+@media(max-width:720px){.adm-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.adm-courses,.adm-form-grid,.adm-perms-grid{grid-template-columns:1fr}.adm-card-score{text-align:left}}
+
 
 
 /* Second course is isolated in its own document so its styles and scripts cannot clash. */
@@ -1942,9 +2033,88 @@ body { margin: 0; }
       <button class="account-edit" id="editAccountBtn" type="button">Edit Information</button>
       <button class="account-admin-btn" id="loginAsAdminBtn" type="button">Login as Admin</button>
       <button class="account-edit account-hidden" id="manageAdminsBtn" type="button">Add / Edit Admins</button>
+      <button class="account-signout-btn account-hidden" id="adminSignOutBtn" type="button">Sign Out</button>
       <button class="account-close" id="closeAccountInfo" type="button">Close</button>
     </div>
-    <p class="account-privacy">This profile is stored in this browser only. Clearing browser data or using another device may remove or hide it.</p>
+    <p class="account-privacy">This profile is stored in this browser only. When signed in with Google on this website, your study profile and quiz scores also sync securely to the cloud database.</p>
+  </section>
+</div>
+
+<!-- Standalone Admin Control Center Overlay -->
+<div class="adm-overlay" id="adminConsoleOverlay" role="dialog" aria-modal="true" aria-labelledby="admConsoleTitle">
+  <section class="adm-shell">
+    <header class="adm-header">
+      <div class="adm-title-group">
+        <h2 id="admConsoleTitle">Admin Control Center</h2>
+        <p class="adm-subtitle" id="admConsoleSubtitle">Participant research details, 300-question progress tracking, and delegated admin permissions.</p>
+      </div>
+      <div class="adm-header-actions">
+        <button class="adm-btn" id="admRefreshBtn" type="button">Refresh</button>
+        <button class="adm-btn adm-btn-danger" id="admSignOutBtn" type="button">Sign Out</button>
+        <button class="adm-btn" id="admCloseBtn" type="button">Close</button>
+      </div>
+    </header>
+    <nav class="adm-tabs" aria-label="Admin sections">
+      <button class="adm-tab active" id="admTabParticipants" type="button">Participants &amp; Progress</button>
+      <button class="adm-tab account-hidden" id="admTabAdmins" type="button">Admins &amp; Permissions</button>
+    </nav>
+    <div class="adm-body">
+      <div class="adm-banner account-hidden" id="admBanner" role="status" aria-live="polite"></div>
+
+      <!-- Participants & Progress Section -->
+      <div id="admSectionParticipants">
+        <div class="adm-stats">
+          <div class="adm-stat"><div class="adm-stat-label">Participants</div><div class="adm-stat-value" id="admStatTotal">0</div></div>
+          <div class="adm-stat"><div class="adm-stat-label">Research Opt-In</div><div class="adm-stat-value" id="admStatOptIn">0</div></div>
+          <div class="adm-stat"><div class="adm-stat-label">Questions Answered</div><div class="adm-stat-value" id="admStatAnswered">0</div></div>
+          <div class="adm-stat"><div class="adm-stat-label">Avg Overall Score</div><div class="adm-stat-value" id="admStatAvg">0%</div></div>
+        </div>
+        <div class="adm-toolbar">
+          <input class="adm-search" id="admSearchInput" type="search" placeholder="Search by name, phone number, or email…" aria-label="Search participants">
+          <div class="adm-filter-group" role="group" aria-label="Filter participants">
+            <button class="adm-filter-btn active" type="button" data-adm-filter="all">All</button>
+            <button class="adm-filter-btn" type="button" data-adm-filter="active">Active Quiz</button>
+            <button class="adm-filter-btn" type="button" data-adm-filter="research">Research Study</button>
+          </div>
+          <button class="adm-btn adm-btn-primary account-hidden" id="admExportCsvBtn" type="button">Export CSV</button>
+        </div>
+        <div class="adm-list" id="admParticipantsList"></div>
+      </div>
+
+      <!-- Admins & Permissions Section -->
+      <div id="admSectionAdmins" class="account-hidden">
+        <div class="adm-card" style="margin-bottom:16px">
+          <div class="adm-card-name">ephramsitotaw99@gmail.com <span class="adm-status-tag super">Primary Super Admin</span></div>
+          <div class="adm-card-meta">Protected owner account · Full access to View Users, View Quiz Progress, Export CSV, Add Admins, and Edit Permissions.</div>
+        </div>
+
+        <form class="adm-form-card account-hidden" id="admAddAdminForm">
+          <h3>Add Admin Account</h3>
+          <div class="adm-form-grid">
+            <div class="adm-field">
+              <label for="admNewEmail">Google Email Address</label>
+              <input id="admNewEmail" type="email" required="" maxlength="128" placeholder="colleague@gmail.com">
+            </div>
+            <div class="adm-field">
+              <label for="admNewLabel">Role / Name Label</label>
+              <input id="admNewLabel" type="text" required="" maxlength="120" placeholder="Research Assistant">
+            </div>
+          </div>
+          <div class="adm-perms-grid">
+            <label class="adm-perm-check"><input type="checkbox" id="admNewPermUsers" checked="">View Users</label>
+            <label class="adm-perm-check"><input type="checkbox" id="admNewPermProgress" checked="">View Quiz Progress</label>
+            <label class="adm-perm-check"><input type="checkbox" id="admNewPermCsv" checked="">Export CSV</label>
+            <label class="adm-perm-check"><input type="checkbox" id="admNewPermAdd">Add Admins</label>
+            <label class="adm-perm-check"><input type="checkbox" id="admNewPermEdit">Edit Permissions</label>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+            <button class="adm-btn adm-btn-primary" id="admAddAdminSubmit" type="submit">Add Admin Account</button>
+          </div>
+        </form>
+
+        <div class="adm-list" id="admAdminsList"></div>
+      </div>
+    </div>
   </section>
 </div>
 
@@ -8359,13 +8529,12 @@ window.setTimeout(function(){
 
     function emitLogicExamProgress() {
       try {
-        if (!window.parent || window.parent === window) return;
         let correctCount = 0;
         const answeredKeys = Object.keys(quizSelected);
         answeredKeys.forEach(function (k) {
           if (quizAnswered[k]) correctCount++;
         });
-        window.parent.postMessage({
+        const payload = {
           type: 'EPHREM_EXAM_PROGRESS',
           courseId: 'logic',
           courseTitle: 'Logic & Critical Thinking',
@@ -8373,7 +8542,13 @@ window.setTimeout(function(){
           correctCount: correctCount,
           totalQuestions: QUIZ_ITEMS.length,
           answers: Object.assign({}, quizSelected)
-        }, '*');
+        };
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage(payload, '*');
+        }
+        if (window.ephremStandaloneAuth && typeof window.ephremStandaloneAuth.saveExamMarkIfSignedIn === 'function') {
+          window.ephremStandaloneAuth.saveExamMarkIfSignedIn(payload);
+        }
       } catch (e) {}
     }
 
@@ -8405,11 +8580,14 @@ window.setTimeout(function(){
 
     window.addEventListener('message', function (ev) {
       if (!ev || !ev.data) return;
-      // Relay child iframe exam messages up to parent React studio
+      // Relay child iframe exam messages up to parent React studio, and save directly when signed in standalone
       if ((ev.data.type === 'EPHREM_EXAM_PROGRESS' || ev.data.type === 'EPHREM_EXAM_READY') && ev.source !== window.parent) {
         try {
           if (window.parent && window.parent !== window) {
             window.parent.postMessage(ev.data, '*');
+          }
+          if (ev.data.type === 'EPHREM_EXAM_PROGRESS' && window.ephremStandaloneAuth && typeof window.ephremStandaloneAuth.saveExamMarkIfSignedIn === 'function') {
+            window.ephremStandaloneAuth.saveExamMarkIfSignedIn(ev.data);
           }
         } catch (e) {}
         return;
@@ -8523,6 +8701,7 @@ window.setTimeout(function(){
     bar.classList.add('visible');
   }
 
+  let hasStudioParent=false;
   let studioAccountContext={
     isSignedIn:false,
     isAdmin:false,
@@ -8537,6 +8716,24 @@ window.setTimeout(function(){
       canEditPermissions:false
     }
   };
+  let standaloneAccountContext={
+    isSignedIn:false,
+    isAdmin:false,
+    isSuperAdmin:false,
+    label:'Visitor',
+    email:'',
+    permissions:{
+      canViewUsers:false,
+      canViewQuizProgress:false,
+      canExportCsv:false,
+      canAddAdmins:false,
+      canEditPermissions:false
+    }
+  };
+
+  function activeAccountContext(){
+    return hasStudioParent?studioAccountContext:standaloneAccountContext;
+  }
 
   function renderAdminContextInOverlay(){
     const roleEl=document.getElementById('savedAccountRole');
@@ -8544,17 +8741,19 @@ window.setTimeout(function(){
     const permsText=document.getElementById('savedAdminPermsText');
     const adminBtn=document.getElementById('loginAsAdminBtn');
     const manageBtn=document.getElementById('manageAdminsBtn');
+    const signOutBtn=document.getElementById('adminSignOutBtn');
     if(!roleEl||!adminBtn)return;
 
-    if(studioAccountContext.isAdmin){
-      const roleTitle=studioAccountContext.isSuperAdmin
+    const ctx=activeAccountContext();
+    if(ctx.isAdmin){
+      const roleTitle=ctx.isSuperAdmin
         ? 'Primary Super Admin'
-        : (studioAccountContext.label||'Admin');
-      roleEl.textContent=roleTitle+(studioAccountContext.email?' ('+studioAccountContext.email+')':'');
+        : (ctx.label||'Admin');
+      roleEl.textContent=roleTitle+(ctx.email?' ('+ctx.email+')':'');
       adminBtn.textContent='Open Admin Dashboard';
 
       const permList=[];
-      const p=studioAccountContext.permissions||{};
+      const p=ctx.permissions||{};
       if(p.canViewUsers)permList.push('View Users');
       if(p.canViewQuizProgress)permList.push('View Quiz Progress');
       if(p.canExportCsv)permList.push('Export CSV');
@@ -8571,8 +8770,8 @@ window.setTimeout(function(){
           manageBtn.classList.add('account-hidden');
         }
       }
-    } else if(studioAccountContext.isSignedIn){
-      roleEl.textContent='Signed-in Learner'+(studioAccountContext.email?' ('+studioAccountContext.email+')':'');
+    } else if(ctx.isSignedIn){
+      roleEl.textContent='Signed-in Learner'+(ctx.email?' ('+ctx.email+')':'');
       adminBtn.textContent='Login as Admin';
       if(permsRow)permsRow.classList.add('account-hidden');
       if(manageBtn)manageBtn.classList.add('account-hidden');
@@ -8582,7 +8781,55 @@ window.setTimeout(function(){
       if(permsRow)permsRow.classList.add('account-hidden');
       if(manageBtn)manageBtn.classList.add('account-hidden');
     }
+    if(signOutBtn){
+      if(!hasStudioParent && ctx.isSignedIn){
+        signOutBtn.classList.remove('account-hidden');
+      } else {
+        signOutBtn.classList.add('account-hidden');
+      }
+    }
   }
+
+  window.ephremAccountUI={
+    setStandaloneContext:function(ctx){
+      standaloneAccountContext=Object.assign({
+        isSignedIn:false,
+        isAdmin:false,
+        isSuperAdmin:false,
+        label:'Visitor',
+        email:'',
+        permissions:{
+          canViewUsers:false,
+          canViewQuizProgress:false,
+          canExportCsv:false,
+          canAddAdmins:false,
+          canEditPermissions:false
+        }
+      },ctx||{});
+      renderAdminContextInOverlay();
+    },
+    setAdminStatus:function(msg,isGood){
+      const el=document.getElementById('accountAdminStatus');
+      if(!el)return;
+      el.textContent=msg||'';
+      el.className=isGood?'account-status good':'account-status';
+    },
+    isEmbeddedWithStudio:function(){
+      return hasStudioParent;
+    },
+    getLocalProfile:function(){
+      return readProfile();
+    },
+    applyProfile:function(profile){
+      if(profile&&profile.name){
+        writeProfile(profile);
+        showProfile(profile);
+      }
+    },
+    closeAccountInfo:function(){
+      closeOverlay(accountInfoOverlay);
+    }
+  };
 
   function openOverlay(node){node.classList.add('open');}
   function closeOverlay(node){node.classList.remove('open');}
@@ -8618,9 +8865,9 @@ window.setTimeout(function(){
 
   const loginAsAdminBtn=document.getElementById('loginAsAdminBtn');
   if(loginAsAdminBtn){
-    loginAsAdminBtn.addEventListener('click',()=>{
+    loginAsAdminBtn.addEventListener('click',async ()=>{
       const adminStatus=document.getElementById('accountAdminStatus');
-      if(window.parent && window.parent!==window){
+      if(hasStudioParent && window.parent && window.parent!==window){
         if(studioAccountContext.isAdmin){
           closeOverlay(accountInfoOverlay);
           window.parent.postMessage({type:'EPHREM_OPEN_ADMIN_TAB',section:'participants'},'*');
@@ -8631,8 +8878,18 @@ window.setTimeout(function(){
           }
           window.parent.postMessage({type:'EPHREM_REQUEST_ADMIN_LOGIN'},'*');
         }
+        return;
+      }
+      // Standalone website mode: run Firebase Google Auth & Admin Console directly on this page
+      if(window.ephremStandaloneAuth){
+        if(standaloneAccountContext.isAdmin){
+          closeOverlay(accountInfoOverlay);
+          window.ephremStandaloneAuth.openAdminConsole('participants');
+        } else {
+          await window.ephremStandaloneAuth.signIn();
+        }
       } else if(adminStatus){
-        adminStatus.textContent='Admin sign-in requires Ephrem HTML Studio with verified Google authentication.';
+        adminStatus.textContent='Authentication module is still loading. Please check your internet connection and try again.';
         adminStatus.className='account-status';
       }
     });
@@ -8641,16 +8898,31 @@ window.setTimeout(function(){
   const manageAdminsBtn=document.getElementById('manageAdminsBtn');
   if(manageAdminsBtn){
     manageAdminsBtn.addEventListener('click',()=>{
-      if(window.parent && window.parent!==window){
+      if(hasStudioParent && window.parent && window.parent!==window){
         closeOverlay(accountInfoOverlay);
         window.parent.postMessage({type:'EPHREM_OPEN_ADMIN_TAB',section:'admins'},'*');
+        return;
+      }
+      if(window.ephremStandaloneAuth){
+        closeOverlay(accountInfoOverlay);
+        window.ephremStandaloneAuth.openAdminConsole('admins');
+      }
+    });
+  }
+
+  const adminSignOutBtn=document.getElementById('adminSignOutBtn');
+  if(adminSignOutBtn){
+    adminSignOutBtn.addEventListener('click',async ()=>{
+      if(window.ephremStandaloneAuth){
+        await window.ephremStandaloneAuth.signOut();
       }
     });
   }
 
   window.addEventListener('message',function(ev){
     if(!ev||!ev.data)return;
-    if(ev.data.type==='EPHREM_SYNC_ACCOUNT_CONTEXT'){
+    if(ev.data.type==='EPHREM_SYNC_ACCOUNT_CONTEXT' && ev.source===window.parent && window.parent!==window){
+      hasStudioParent=true;
       const ctx=ev.data;
       studioAccountContext={
         isSignedIn:Boolean(ctx.isSignedIn),
@@ -8732,8 +9004,10 @@ window.setTimeout(function(){
     showProfile(profile);
 
     try {
-      if(window.parent && window.parent!==window){
+      if(hasStudioParent && window.parent && window.parent!==window){
         window.parent.postMessage({type:'EPHREM_VISITOR_PROFILE_SAVED',name:name,phone:phone},'*');
+      } else if(window.ephremStandaloneAuth && typeof window.ephremStandaloneAuth.saveVisitorProfileIfSignedIn==='function'){
+        window.ephremStandaloneAuth.saveVisitorProfileIfSignedIn(name,phone);
       }
     } catch(e){}
 
@@ -8782,6 +9056,1103 @@ window.setTimeout(function(){
 })();
 </script>
 
+<script type="module" id="ephrem-standalone-firebase-admin">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
+import {
+  getAuth,
+  GoogleAuthProvider,
+  onAuthStateChanged,
+  signInWithPopup,
+  signOut,
+} from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
+import {
+  collection,
+  collectionGroup,
+  deleteDoc,
+  doc,
+  getDoc,
+  getDocs,
+  getFirestore,
+  limit,
+  query,
+  serverTimestamp,
+  setDoc,
+  Timestamp,
+  updateDoc,
+  where,
+} from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
+
+const SUPER_ADMIN_EMAIL = 'ephramsitotaw99@gmail.com';
+const COURSE_IDS = ['logic', 'entrepreneurship', 'psychology'];
+const COURSE_LABELS = {
+  logic: 'Logic & Critical Thinking',
+  entrepreneurship: 'Entrepreneurship',
+  psychology: 'Psychology',
+};
+const EMAIL_KEY_PATTERN = /^[^/\s@]+@[^/\s@]+\.[^/\s@]+$/;
+const EMPTY_PERMS = {
+  canViewUsers: false,
+  canViewQuizProgress: false,
+  canExportCsv: false,
+  canAddAdmins: false,
+  canEditPermissions: false,
+};
+const FULL_PERMS = {
+  canViewUsers: true,
+  canViewQuizProgress: true,
+  canExportCsv: true,
+  canAddAdmins: true,
+  canEditPermissions: true,
+};
+
+const firebaseConfig = {
+  projectId: 'gen-lang-client-0633779855',
+  appId: '1:246324237730:web:96afe7bbe396e35052cefb',
+  apiKey: 'AIzaSyDe5zsmbcozydzQOlgQANGgI8sXnN3l2r4',
+  authDomain: 'gen-lang-client-0633779855.firebaseapp.com',
+  firestoreDatabaseId: 'ai-studio-ephremhtmlstudio-11dfa81f-c8f3-4309-a72a-6191fd495b74',
+  storageBucket: 'gen-lang-client-0633779855.firebasestorage.app',
+  messagingSenderId: '246324237730',
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+const auth = getAuth(app);
+const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+let currentUser = null;
+let currentAccess = {
+  isSignedIn: false,
+  isAdmin: false,
+  isSuperAdmin: false,
+  label: 'Visitor',
+  email: '',
+  permissions: Object.assign({}, EMPTY_PERMS),
+};
+let activeTab = 'participants';
+let activeFilter = 'all';
+let participantsData = [];
+let adminsData = [];
+const expandedUsers = new Set();
+let editingAdminEmail = null;
+let armedRemoveEmail = null;
+let profileSyncedUid = null;
+
+function esc(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function normEmail(email) {
+  return String(email || '').trim().toLowerCase().slice(0, 128);
+}
+
+function normalizePermissions(raw) {
+  const p = raw && typeof raw === 'object' ? raw : {};
+  return {
+    canViewUsers: p.canViewUsers === true,
+    canViewQuizProgress: p.canViewQuizProgress === true,
+    canExportCsv: p.canExportCsv === true,
+    canAddAdmins: p.canAddAdmins === true,
+    canEditPermissions: p.canEditPermissions === true,
+  };
+}
+
+function clampNonEmpty(value, fallback, max) {
+  const t = String(value || '').trim().slice(0, max);
+  return t.length >= 1 ? t : String(fallback).slice(0, max);
+}
+
+function sanitizeAnswersMap(raw) {
+  const clean = {};
+  const entries = Object.entries(raw || {}).slice(0, 100);
+  for (const [key, val] of entries) {
+    const n = Number(val);
+    if (key && key.length <= 24 && Number.isInteger(n) && n >= 0 && n <= 10) {
+      clean[key] = n;
+    }
+  }
+  return clean;
+}
+
+function formatDate(ms) {
+  if (!ms) return '—';
+  try {
+    return new Date(ms).toLocaleDateString(undefined, {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+    });
+  } catch (e) {
+    return '—';
+  }
+}
+
+function formatAuthError(err) {
+  const code = err && err.code ? err.code : '';
+  if (code === 'auth/popup-closed-by-user') {
+    return 'Sign-in window was closed before completing Google login.';
+  }
+  if (code === 'auth/popup-blocked') {
+    return 'Your browser blocked the Google sign-in popup. Allow popups for this site and click Login as Admin again.';
+  }
+  if (code === 'auth/cancelled-popup-request') {
+    return 'A Google sign-in window is already open. Finish or close it first.';
+  }
+  if (code === 'auth/operation-not-supported-in-this-environment') {
+    return 'Google sign-in popups cannot run from a local file:// path. Open this website over http://localhost or an https:// host (and authorize that domain in Firebase Authentication settings).';
+  }
+  if (code === 'auth/unauthorized-domain') {
+    const host = window.location.hostname || 'this domain';
+    return 'Domain "' + host + '" is not yet authorized in Firebase Console → Authentication → Settings → Authorized domains.';
+  }
+  if (code === 'auth/network-request-failed') {
+    return 'Network error reaching Google sign-in. Check your connection and try again.';
+  }
+  return err && err.message ? err.message : 'Could not complete Google sign-in.';
+}
+
+function setBanner(msg, kind) {
+  const el = document.getElementById('admBanner');
+  if (!el) return;
+  if (!msg) {
+    el.textContent = '';
+    el.className = 'adm-banner account-hidden';
+    return;
+  }
+  el.textContent = msg;
+  el.className = 'adm-banner' + (kind === 'error' ? ' error' : kind === 'success' ? ' success' : '');
+}
+
+function isEmbeddedInStudio() {
+  return Boolean(window.ephremAccountUI && window.ephremAccountUI.isEmbeddedWithStudio());
+}
+
+async function resolveAdminAccess(user) {
+  if (!user || !user.emailVerified || !user.email) {
+    return {
+      isSignedIn: Boolean(user),
+      isAdmin: false,
+      isSuperAdmin: false,
+      label: user ? 'Signed-in Learner' : 'Visitor',
+      email: user && user.email ? user.email : '',
+      permissions: Object.assign({}, EMPTY_PERMS),
+    };
+  }
+  const cleanEmail = normEmail(user.email);
+  if (cleanEmail === SUPER_ADMIN_EMAIL) {
+    return {
+      isSignedIn: true,
+      isAdmin: true,
+      isSuperAdmin: true,
+      label: 'Primary Super Admin',
+      email: user.email,
+      permissions: Object.assign({}, FULL_PERMS),
+    };
+  }
+  try {
+    const snap = await getDoc(doc(db, 'admins', cleanEmail));
+    if (snap.exists() && snap.data().enabled === true) {
+      const data = snap.data();
+      return {
+        isSignedIn: true,
+        isAdmin: true,
+        isSuperAdmin: false,
+        label: typeof data.label === 'string' && data.label.trim() ? data.label : 'Admin',
+        email: user.email,
+        permissions: normalizePermissions(data.permissions),
+      };
+    }
+  } catch (err) {
+    // Non-admins get denied on missing docs; treat as standard learner
+  }
+  return {
+    isSignedIn: true,
+    isAdmin: false,
+    isSuperAdmin: false,
+    label: 'Signed-in Learner',
+    email: user.email,
+    permissions: Object.assign({}, EMPTY_PERMS),
+  };
+}
+
+async function upsertUserProfile(user) {
+  if (!user || !user.uid || !user.emailVerified) return;
+  const uid = user.uid;
+  const ref = doc(db, 'users', uid);
+  const displayName = clampNonEmpty(
+    user.displayName || (user.email ? user.email.split('@')[0] : 'Ephrem Learner'),
+    'Ephrem Learner',
+    120
+  );
+  const email = clampNonEmpty(user.email || uid + '@user.local', 'user@example.com', 200);
+  const photoUrl = user.photoURL ? String(user.photoURL).trim().slice(0, 500) : '';
+
+  const snap = await getDoc(ref);
+  let remoteResearch = { researchName: '', researchPhone: '' };
+  if (snap.exists()) {
+    const updatePayload = {
+      displayName,
+      email,
+      updatedAt: serverTimestamp(),
+      lastLoginAt: serverTimestamp(),
+    };
+    if (photoUrl) updatePayload.photoUrl = photoUrl;
+    await updateDoc(ref, updatePayload);
+    const d = snap.data();
+    remoteResearch = {
+      researchName: typeof d.researchName === 'string' ? d.researchName : '',
+      researchPhone: typeof d.researchPhone === 'string' ? d.researchPhone : '',
+    };
+  } else {
+    const createPayload = {
+      uid,
+      displayName,
+      email,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+      lastLoginAt: serverTimestamp(),
+    };
+    if (photoUrl) createPayload.photoUrl = photoUrl;
+    await setDoc(ref, createPayload);
+  }
+
+  // Sync local visitor profile <-> Firestore in a separate allowed updateDoc if needed
+  const localProfile = window.ephremAccountUI ? window.ephremAccountUI.getLocalProfile() : null;
+  if (remoteResearch.researchName && remoteResearch.researchPhone) {
+    if (window.ephremAccountUI) {
+      window.ephremAccountUI.applyProfile({
+        name: remoteResearch.researchName,
+        phone: remoteResearch.researchPhone,
+        submittedAt: new Date().toISOString(),
+      });
+    }
+  } else if (
+    localProfile &&
+    localProfile.name &&
+    localProfile.phone &&
+    String(localProfile.name).trim().length >= 2 &&
+    String(localProfile.phone).trim().length >= 7
+  ) {
+    await updateDoc(ref, {
+      researchName: String(localProfile.name).trim().slice(0, 120),
+      researchPhone: String(localProfile.phone).trim().slice(0, 30),
+      researchOptIn: true,
+      updatedAt: serverTimestamp(),
+    });
+  }
+}
+
+async function hydrateUserMarks(user) {
+  if (!user || !user.uid || !user.emailVerified || isEmbeddedInStudio()) return;
+  try {
+    const q = query(
+      collection(db, 'users', user.uid, 'examMarks'),
+      where('ownerId', '==', user.uid),
+      limit(10)
+    );
+    const snap = await getDocs(q);
+    snap.forEach((docSnap) => {
+      const data = docSnap.data();
+      if (!data || !COURSE_IDS.includes(data.courseId)) return;
+      const answers = sanitizeAnswersMap(data.answers);
+      window.postMessage(
+        {
+          type: 'EPHREM_HYDRATE_EXAM',
+          courseId: data.courseId,
+          answers,
+        },
+        '*'
+      );
+    });
+  } catch (err) {
+    // Non-fatal if offline or no saved marks yet
+  }
+}
+
+async function saveVisitorProfileIfSignedIn(name, phone) {
+  if (isEmbeddedInStudio() || !currentUser || !currentUser.emailVerified) return;
+  const cleanName = String(name || '').trim().slice(0, 120);
+  const cleanPhone = String(phone || '').trim().slice(0, 30);
+  if (cleanName.length < 2 || cleanPhone.length < 7) return;
+  try {
+    await updateDoc(doc(db, 'users', currentUser.uid), {
+      researchName: cleanName,
+      researchPhone: cleanPhone,
+      researchOptIn: true,
+      updatedAt: serverTimestamp(),
+    });
+  } catch (err) {
+    console.warn('Could not sync visitor profile to Firestore:', err);
+  }
+}
+
+async function saveExamMarkIfSignedIn(payload) {
+  if (isEmbeddedInStudio() || !currentUser || !currentUser.emailVerified) return;
+  const courseId = payload && payload.courseId;
+  if (!COURSE_IDS.includes(courseId)) return;
+  const uid = currentUser.uid;
+  const totalQuestions = Math.max(1, Math.min(100, Math.round(Number(payload.totalQuestions) || 100)));
+  const answeredCount = Math.max(0, Math.min(totalQuestions, Math.round(Number(payload.answeredCount) || 0)));
+  const correctCount = Math.max(0, Math.min(answeredCount, Math.round(Number(payload.correctCount) || 0)));
+  const percentage = Math.round((correctCount / totalQuestions) * 1000) / 10;
+  const courseTitle = clampNonEmpty(payload.courseTitle || COURSE_LABELS[courseId], COURSE_LABELS[courseId], 120);
+  const answers = sanitizeAnswersMap(payload.answers || {});
+  const ref = doc(db, 'users', uid, 'examMarks', courseId);
+  try {
+    const existingSnap = await getDoc(ref);
+    if (existingSnap.exists()) {
+      await updateDoc(ref, {
+        courseTitle,
+        answeredCount,
+        correctCount,
+        totalQuestions,
+        percentage,
+        answers,
+        updatedAt: serverTimestamp(),
+      });
+    } else {
+      await setDoc(ref, {
+        ownerId: uid,
+        courseId,
+        courseTitle,
+        answeredCount,
+        correctCount,
+        totalQuestions,
+        percentage,
+        answers,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    }
+  } catch (err) {
+    console.warn('Could not save exam progress to Firestore:', err);
+  }
+}
+
+async function loadParticipants() {
+  const p = currentAccess.permissions || EMPTY_PERMS;
+  if (!p.canViewUsers && !p.canViewQuizProgress) {
+    participantsData = [];
+    return;
+  }
+  const [usersSnap, marksSnap] = await Promise.all([
+    p.canViewUsers ? getDocs(query(collection(db, 'users'), limit(250))) : Promise.resolve(null),
+    p.canViewQuizProgress
+      ? getDocs(query(collectionGroup(db, 'examMarks'), limit(750)))
+      : Promise.resolve(null),
+  ]);
+
+  const marksByUid = new Map();
+  if (marksSnap) {
+    marksSnap.forEach((docSnap) => {
+      const data = docSnap.data();
+      const ownerId = typeof data.ownerId === 'string' ? data.ownerId : '';
+      const cid = typeof data.courseId === 'string' ? data.courseId : '';
+      if (!ownerId || !COURSE_IDS.includes(cid)) return;
+      const rec = {
+        courseId: cid,
+        courseTitle: typeof data.courseTitle === 'string' ? data.courseTitle : COURSE_LABELS[cid],
+        answeredCount: typeof data.answeredCount === 'number' ? data.answeredCount : 0,
+        correctCount: typeof data.correctCount === 'number' ? data.correctCount : 0,
+        totalQuestions: typeof data.totalQuestions === 'number' ? data.totalQuestions : 100,
+        percentage: typeof data.percentage === 'number' ? data.percentage : 0,
+        answers: sanitizeAnswersMap(data.answers),
+        updatedAtMs: data.updatedAt instanceof Timestamp ? data.updatedAt.toMillis() : 0,
+      };
+      const existing = marksByUid.get(ownerId) || {};
+      existing[cid] = rec;
+      marksByUid.set(ownerId, existing);
+    });
+  }
+
+  const out = [];
+  if (usersSnap) {
+    usersSnap.forEach((docSnap) => {
+      const data = docSnap.data();
+      const uid = typeof data.uid === 'string' ? data.uid : docSnap.id;
+      const userMarks = marksByUid.get(uid) || {};
+      const totalAnswered = COURSE_IDS.reduce((s, cid) => s + (userMarks[cid] ? userMarks[cid].answeredCount : 0), 0);
+      const totalCorrect = COURSE_IDS.reduce((s, cid) => s + (userMarks[cid] ? userMarks[cid].correctCount : 0), 0);
+      out.push({
+        uid,
+        displayName: typeof data.displayName === 'string' ? data.displayName : 'Ephrem Learner',
+        email: typeof data.email === 'string' ? data.email : '',
+        researchName: typeof data.researchName === 'string' ? data.researchName : '',
+        researchPhone: typeof data.researchPhone === 'string' ? data.researchPhone : '',
+        researchOptIn: data.researchOptIn === true,
+        lastLoginAtMs: data.lastLoginAt instanceof Timestamp ? data.lastLoginAt.toMillis() : 0,
+        updatedAtMs: data.updatedAt instanceof Timestamp ? data.updatedAt.toMillis() : 0,
+        examMarks: userMarks,
+        totalAnswered,
+        totalCorrect,
+        totalQuestions: 300,
+        overallPercentage: Math.round((totalCorrect / 300) * 1000) / 10,
+      });
+    });
+  } else {
+    marksByUid.forEach((userMarks, uid) => {
+      const totalAnswered = COURSE_IDS.reduce((s, cid) => s + (userMarks[cid] ? userMarks[cid].answeredCount : 0), 0);
+      const totalCorrect = COURSE_IDS.reduce((s, cid) => s + (userMarks[cid] ? userMarks[cid].correctCount : 0), 0);
+      out.push({
+        uid,
+        displayName: 'Participant ' + uid.slice(0, 6),
+        email: 'Restricted (View Users permission off)',
+        researchName: '',
+        researchPhone: '',
+        researchOptIn: false,
+        lastLoginAtMs: 0,
+        updatedAtMs: 0,
+        examMarks: userMarks,
+        totalAnswered,
+        totalCorrect,
+        totalQuestions: 300,
+        overallPercentage: Math.round((totalCorrect / 300) * 1000) / 10,
+      });
+    });
+  }
+
+  out.sort((a, b) => Math.max(b.lastLoginAtMs, b.updatedAtMs) - Math.max(a.lastLoginAtMs, a.updatedAtMs));
+  participantsData = out;
+}
+
+async function loadAdmins() {
+  const snap = await getDocs(query(collection(db, 'admins'), limit(100)));
+  const out = [];
+  snap.forEach((docSnap) => {
+    const d = docSnap.data();
+    out.push({
+      email: typeof d.email === 'string' ? d.email : docSnap.id,
+      label: typeof d.label === 'string' ? d.label : 'Admin',
+      enabled: d.enabled === true,
+      permissions: normalizePermissions(d.permissions),
+      addedByEmail: typeof d.addedByEmail === 'string' ? d.addedByEmail : SUPER_ADMIN_EMAIL,
+      createdAtMs: d.createdAt instanceof Timestamp ? d.createdAt.toMillis() : 0,
+    });
+  });
+  out.sort((a, b) => b.createdAtMs - a.createdAtMs);
+  adminsData = out;
+}
+
+function getFilteredParticipants() {
+  const term = String((document.getElementById('admSearchInput') && document.getElementById('admSearchInput').value) || '')
+    .trim()
+    .toLowerCase();
+  return participantsData.filter((p) => {
+    if (activeFilter === 'active' && p.totalAnswered <= 0) return false;
+    if (activeFilter === 'research' && !(p.researchOptIn || (p.researchName && p.researchPhone))) return false;
+    if (!term) return true;
+    return (
+      p.displayName.toLowerCase().includes(term) ||
+      p.email.toLowerCase().includes(term) ||
+      p.researchName.toLowerCase().includes(term) ||
+      p.researchPhone.toLowerCase().includes(term)
+    );
+  });
+}
+
+function renderParticipants() {
+  const totalEl = document.getElementById('admStatTotal');
+  const optEl = document.getElementById('admStatOptIn');
+  const ansEl = document.getElementById('admStatAnswered');
+  const avgEl = document.getElementById('admStatAvg');
+  const listEl = document.getElementById('admParticipantsList');
+  if (!listEl) return;
+
+  const optInCount = participantsData.filter((p) => p.researchOptIn || (p.researchName && p.researchPhone)).length;
+  const totalAns = participantsData.reduce((s, p) => s + p.totalAnswered, 0);
+  const avgScore = participantsData.length
+    ? Math.round((participantsData.reduce((s, p) => s + p.overallPercentage, 0) / participantsData.length) * 10) / 10
+    : 0;
+  if (totalEl) totalEl.textContent = String(participantsData.length);
+  if (optEl) optEl.textContent = String(optInCount);
+  if (ansEl) ansEl.textContent = String(totalAns);
+  if (avgEl) avgEl.textContent = avgScore + '%';
+
+  const csvBtn = document.getElementById('admExportCsvBtn');
+  if (csvBtn) {
+    csvBtn.classList.toggle('account-hidden', !currentAccess.permissions.canExportCsv);
+  }
+
+  const rows = getFilteredParticipants();
+  if (!currentAccess.permissions.canViewUsers && !currentAccess.permissions.canViewQuizProgress) {
+    listEl.innerHTML = '<div class="adm-empty">Your admin role does not currently have View Users or View Quiz Progress permissions enabled.</div>';
+    return;
+  }
+  if (!rows.length) {
+    listEl.innerHTML = '<div class="adm-empty">No matching participants found yet.</div>';
+    return;
+  }
+
+  const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+  listEl.innerHTML = rows
+    .map((p) => {
+      const displayTitle = p.researchName ? p.researchName + ' (' + p.displayName + ')' : p.displayName;
+      const phoneText = p.researchPhone || 'No phone entered';
+      const isExpanded = expandedUsers.has(p.uid);
+      const coursesHtml = COURSE_IDS.map((cid) => {
+        const m = p.examMarks[cid];
+        const answered = m ? m.answeredCount : 0;
+        const correct = m ? m.correctCount : 0;
+        const total = m ? m.totalQuestions : 100;
+        const pct = m ? m.percentage : 0;
+        return (
+          '<div class="adm-course-box">' +
+          '<div class="adm-course-title">' + esc(COURSE_LABELS[cid]) + '</div>' +
+          '<div class="adm-course-metrics">' + correct + ' / ' + total + ' (' + pct + '%)</div>' +
+          '<div class="adm-course-detail">' + answered + ' answered</div>' +
+          '</div>'
+        );
+      }).join('');
+
+      let answersPanelHtml = '';
+      if (isExpanded && currentAccess.permissions.canViewQuizProgress) {
+        const courseBlocks = COURSE_IDS.map((cid) => {
+          const m = p.examMarks[cid];
+          const entries = m ? Object.entries(m.answers || {}).sort((a, b) => Number(a[0]) - Number(b[0])) : [];
+          if (!entries.length) {
+            return (
+              '<div class="adm-answers-course"><div class="adm-answers-heading">' +
+              esc(COURSE_LABELS[cid]) +
+              '</div><div class="adm-course-detail">No questions answered yet.</div></div>'
+            );
+          }
+          const cells = entries
+            .map(([qIdx, optIdx]) => {
+              const qNum = Number(qIdx) + 1;
+              const optChar = letters[Number(optIdx)] || String(optIdx);
+              return '<span class="adm-ans-cell">Q' + qNum + ':' + optChar + '</span>';
+            })
+            .join('');
+          return (
+            '<div class="adm-answers-course"><div class="adm-answers-heading">' +
+            esc(COURSE_LABELS[cid]) +
+            ' (' + entries.length + ' answers)</div><div class="adm-answers-grid">' +
+            cells +
+            '</div></div>'
+          );
+        }).join('');
+        answersPanelHtml = '<div class="adm-answers-panel">' + courseBlocks + '</div>';
+      }
+
+      return (
+        '<article class="adm-card">' +
+        '<div class="adm-card-top">' +
+        '<div>' +
+        '<div class="adm-card-name">' + esc(displayTitle) + '</div>' +
+        '<div class="adm-card-meta">Phone: <strong>' + esc(phoneText) + '</strong> · Email: ' + esc(p.email || '—') + ' · Last active: ' + esc(formatDate(Math.max(p.lastLoginAtMs, p.updatedAtMs))) + '</div>' +
+        '</div>' +
+        '<div class="adm-card-score">' +
+        '<div class="adm-score-num">' + p.totalCorrect + ' / ' + p.totalQuestions + '</div>' +
+        '<div class="adm-score-sub">' + p.totalAnswered + ' answered · ' + p.overallPercentage + '%</div>' +
+        '</div>' +
+        '</div>' +
+        '<div class="adm-progress-track"><div class="adm-progress-fill" style="width:' + Math.min(100, Math.round((p.totalAnswered / 300) * 100)) + '%"></div></div>' +
+        '<div class="adm-courses">' + coursesHtml + '</div>' +
+        (currentAccess.permissions.canViewQuizProgress
+          ? '<div style="margin-top:10px"><button class="adm-btn" type="button" data-toggle-answers="' + esc(p.uid) + '">' +
+            (isExpanded ? 'Hide Question Answers' : 'View Question-by-Question Answers') +
+            '</button></div>'
+          : '') +
+        answersPanelHtml +
+        '</article>'
+      );
+    })
+    .join('');
+
+  listEl.querySelectorAll('[data-toggle-answers]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const uid = btn.getAttribute('data-toggle-answers');
+      if (!uid) return;
+      if (expandedUsers.has(uid)) expandedUsers.delete(uid);
+      else expandedUsers.add(uid);
+      renderParticipants();
+    });
+  });
+}
+
+function permSummary(perms) {
+  const list = [];
+  if (perms.canViewUsers) list.push('View Users');
+  if (perms.canViewQuizProgress) list.push('View Quiz Progress');
+  if (perms.canExportCsv) list.push('Export CSV');
+  if (perms.canAddAdmins) list.push('Add Admins');
+  if (perms.canEditPermissions) list.push('Edit Permissions');
+  return list.length ? list.join(' · ') : 'No permissions enabled';
+}
+
+function renderAdmins() {
+  const addForm = document.getElementById('admAddAdminForm');
+  if (addForm) {
+    addForm.classList.toggle('account-hidden', !currentAccess.permissions.canAddAdmins);
+  }
+  const listEl = document.getElementById('admAdminsList');
+  if (!listEl) return;
+
+  if (!adminsData.length) {
+    listEl.innerHTML = '<div class="adm-empty">No delegated admins added yet. Use the form above to authorize another Google email.</div>';
+    return;
+  }
+
+  const canEdit = currentAccess.permissions.canEditPermissions;
+  const canRemove = currentAccess.permissions.canAddAdmins;
+
+  listEl.innerHTML = adminsData
+    .map((a) => {
+      const isEditing = editingAdminEmail === a.email;
+      const isArmed = armedRemoveEmail === a.email;
+      const editHtml = isEditing
+        ? '<form class="adm-edit-box" data-edit-form="' + esc(a.email) + '">' +
+          '<div class="adm-form-grid">' +
+          '<div class="adm-field"><label>Role / Name Label</label><input type="text" name="label" required maxlength="120" value="' + esc(a.label) + '"></div>' +
+          '<div class="adm-field" style="display:flex;align-items:flex-end"><label class="adm-perm-check" style="width:100%"><input type="checkbox" name="enabled"' + (a.enabled ? ' checked' : '') + '>Account Active (Enabled)</label></div>' +
+          '</div>' +
+          '<div class="adm-perms-grid">' +
+          '<label class="adm-perm-check"><input type="checkbox" name="canViewUsers"' + (a.permissions.canViewUsers ? ' checked' : '') + '>View Users</label>' +
+          '<label class="adm-perm-check"><input type="checkbox" name="canViewQuizProgress"' + (a.permissions.canViewQuizProgress ? ' checked' : '') + '>View Quiz Progress</label>' +
+          '<label class="adm-perm-check"><input type="checkbox" name="canExportCsv"' + (a.permissions.canExportCsv ? ' checked' : '') + '>Export CSV</label>' +
+          '<label class="adm-perm-check"><input type="checkbox" name="canAddAdmins"' + (a.permissions.canAddAdmins ? ' checked' : '') + '>Add Admins</label>' +
+          '<label class="adm-perm-check"><input type="checkbox" name="canEditPermissions"' + (a.permissions.canEditPermissions ? ' checked' : '') + '>Edit Permissions</label>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;margin-top:10px">' +
+          '<button class="adm-btn adm-btn-primary" type="submit">Save Changes</button>' +
+          '<button class="adm-btn" type="button" data-cancel-edit="1">Cancel</button>' +
+          '</div>' +
+          '</form>'
+        : '';
+
+      return (
+        '<article class="adm-card">' +
+        '<div class="adm-card-top">' +
+        '<div>' +
+        '<div class="adm-card-name">' + esc(a.label) +
+        '<span class="adm-status-tag' + (a.enabled ? '' : ' disabled') + '">' + (a.enabled ? 'Active' : 'Disabled') + '</span></div>' +
+        '<div class="adm-card-meta">' + esc(a.email) + ' · Added by ' + esc(a.addedByEmail) + '<br>Permissions: ' + esc(permSummary(a.permissions)) + '</div>' +
+        '</div>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+        (canEdit ? '<button class="adm-btn" type="button" data-edit-admin="' + esc(a.email) + '">' + (isEditing ? 'Editing…' : 'Edit Permissions') + '</button>' : '') +
+        (canRemove ? '<button class="adm-btn adm-btn-danger" type="button" data-remove-admin="' + esc(a.email) + '">' + (isArmed ? 'Confirm Remove' : 'Remove') + '</button>' : '') +
+        '</div>' +
+        '</div>' +
+        editHtml +
+        '</article>'
+      );
+    })
+    .join('');
+
+  listEl.querySelectorAll('[data-edit-admin]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const email = btn.getAttribute('data-edit-admin');
+      editingAdminEmail = editingAdminEmail === email ? null : email;
+      armedRemoveEmail = null;
+      renderAdmins();
+    });
+  });
+
+  listEl.querySelectorAll('[data-cancel-edit]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      editingAdminEmail = null;
+      renderAdmins();
+    });
+  });
+
+  listEl.querySelectorAll('[data-remove-admin]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const email = btn.getAttribute('data-remove-admin');
+      if (!email) return;
+      if (armedRemoveEmail !== email) {
+        armedRemoveEmail = email;
+        renderAdmins();
+        return;
+      }
+      armedRemoveEmail = null;
+      btn.disabled = true;
+      try {
+        await deleteDoc(doc(db, 'admins', normEmail(email)));
+        setBanner('Removed admin account ' + email + '.', 'success');
+        await loadAdmins();
+        renderAdmins();
+      } catch (err) {
+        setBanner(err && err.message ? err.message : 'Could not remove admin.', 'error');
+      }
+    });
+  });
+
+  listEl.querySelectorAll('[data-edit-form]').forEach((form) => {
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const email = form.getAttribute('data-edit-form');
+      if (!email) return;
+      const fd = new FormData(form);
+      const label = clampNonEmpty(fd.get('label') || 'Admin', 'Admin', 120);
+      const enabled = fd.get('enabled') === 'on';
+      const permissions = {
+        canViewUsers: fd.get('canViewUsers') === 'on',
+        canViewQuizProgress: fd.get('canViewQuizProgress') === 'on',
+        canExportCsv: fd.get('canExportCsv') === 'on',
+        canAddAdmins: fd.get('canAddAdmins') === 'on',
+        canEditPermissions: fd.get('canEditPermissions') === 'on',
+      };
+      try {
+        await updateDoc(doc(db, 'admins', normEmail(email)), {
+          label,
+          enabled,
+          permissions,
+          updatedAt: serverTimestamp(),
+        });
+        editingAdminEmail = null;
+        setBanner('Updated permissions for ' + email + '.', 'success');
+        await loadAdmins();
+        renderAdmins();
+      } catch (err) {
+        setBanner(err && err.message ? err.message : 'Could not update permissions.', 'error');
+      }
+    });
+  });
+}
+
+function csvCell(val) {
+  const s = String(val == null ? '' : val);
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+
+function exportCsv() {
+  if (!currentAccess.permissions.canExportCsv) return;
+  const rows = getFilteredParticipants();
+  const header = [
+    'Display Name',
+    'Research Name',
+    'Phone Number',
+    'Email',
+    'Logic Score',
+    'Logic Answered',
+    'Entrepreneurship Score',
+    'Entrepreneurship Answered',
+    'Psychology Score',
+    'Psychology Answered',
+    'Total Correct / 300',
+    'Total Answered / 300',
+    'Overall %',
+    'Last Active',
+  ];
+  const lines = [header.map(csvCell).join(',')];
+  rows.forEach((p) => {
+    const l = p.examMarks.logic;
+    const e = p.examMarks.entrepreneurship;
+    const ps = p.examMarks.psychology;
+    lines.push(
+      [
+        p.displayName,
+        p.researchName,
+        p.researchPhone,
+        p.email,
+        l ? l.correctCount : 0,
+        l ? l.answeredCount : 0,
+        e ? e.correctCount : 0,
+        e ? e.answeredCount : 0,
+        ps ? ps.correctCount : 0,
+        ps ? ps.answeredCount : 0,
+        p.totalCorrect,
+        p.totalAnswered,
+        p.overallPercentage + '%',
+        formatDate(Math.max(p.lastLoginAtMs, p.updatedAtMs)),
+      ]
+        .map(csvCell)
+        .join(',')
+    );
+  });
+  const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'ephrem-research-participants.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function switchTab(tab) {
+  const canManageAdmins = currentAccess.permissions.canAddAdmins || currentAccess.permissions.canEditPermissions;
+  activeTab = tab === 'admins' && canManageAdmins ? 'admins' : 'participants';
+  const tabP = document.getElementById('admTabParticipants');
+  const tabA = document.getElementById('admTabAdmins');
+  const secP = document.getElementById('admSectionParticipants');
+  const secA = document.getElementById('admSectionAdmins');
+  if (tabP) tabP.classList.toggle('active', activeTab === 'participants');
+  if (tabA) {
+    tabA.classList.toggle('account-hidden', !canManageAdmins);
+    tabA.classList.toggle('active', activeTab === 'admins');
+  }
+  if (secP) secP.classList.toggle('account-hidden', activeTab !== 'participants');
+  if (secA) secA.classList.toggle('account-hidden', activeTab !== 'admins');
+}
+
+async function refreshAdminData() {
+  if (!currentAccess.isAdmin) return;
+  const btn = document.getElementById('admRefreshBtn');
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Refreshing…';
+  }
+  setBanner('', '');
+  try {
+    const tasks = [loadParticipants()];
+    if (currentAccess.permissions.canAddAdmins || currentAccess.permissions.canEditPermissions) {
+      tasks.push(loadAdmins());
+    }
+    await Promise.all(tasks);
+    renderParticipants();
+    renderAdmins();
+  } catch (err) {
+    setBanner(err && err.message ? err.message : 'Could not load admin data from Firestore.', 'error');
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = 'Refresh';
+    }
+  }
+}
+
+function openAdminConsole(section) {
+  if (!currentAccess.isAdmin) {
+    if (window.ephremAccountUI) {
+      window.ephremAccountUI.setAdminStatus('Please sign in with an authorized Google admin account first.', false);
+    }
+    return;
+  }
+  const overlay = document.getElementById('adminConsoleOverlay');
+  if (!overlay) return;
+  const subtitle = document.getElementById('admConsoleSubtitle');
+  if (subtitle) {
+    subtitle.textContent =
+      (currentAccess.isSuperAdmin ? 'Primary Super Admin' : currentAccess.label) +
+      ' · ' +
+      currentAccess.email;
+  }
+  switchTab(section || 'participants');
+  overlay.classList.add('open');
+  void refreshAdminData();
+}
+
+function closeAdminConsole() {
+  const overlay = document.getElementById('adminConsoleOverlay');
+  if (overlay) overlay.classList.remove('open');
+}
+
+async function handleStandaloneSignIn() {
+  if (window.location.protocol === 'file:') {
+    if (window.ephremAccountUI) {
+      window.ephremAccountUI.setAdminStatus(
+        'Google Admin login cannot run from a local file:// path. Host this website on HTTPS or open it on http://localhost (and authorize that domain in Firebase Authentication → Settings → Authorized domains).',
+        false
+      );
+    }
+    return;
+  }
+  if (window.ephremAccountUI) {
+    window.ephremAccountUI.setAdminStatus('Opening Google Sign-In popup…', true);
+  }
+  try {
+    const cred = await signInWithPopup(auth, googleProvider);
+    const user = cred.user;
+    currentUser = user;
+    await upsertUserProfile(user);
+    profileSyncedUid = user.uid;
+    currentAccess = await resolveAdminAccess(user);
+    if (window.ephremAccountUI) {
+      window.ephremAccountUI.setStandaloneContext(currentAccess);
+    }
+    void hydrateUserMarks(user);
+    if (currentAccess.isAdmin) {
+      if (window.ephremAccountUI) {
+        window.ephremAccountUI.setAdminStatus('Signed in as ' + currentAccess.email + '. Opening Admin Dashboard…', true);
+        window.ephremAccountUI.closeAccountInfo();
+      }
+      openAdminConsole('participants');
+    } else if (window.ephremAccountUI) {
+      window.ephremAccountUI.setAdminStatus(
+        'Signed in as ' +
+          (user.email || 'your Google account') +
+          '. Your quiz progress now syncs to the cloud, but this email does not have Admin access yet. Sign out to switch to an authorized admin email.',
+        false
+      );
+    }
+  } catch (err) {
+    if (window.ephremAccountUI) {
+      window.ephremAccountUI.setAdminStatus(formatAuthError(err), false);
+    }
+  }
+}
+
+async function handleStandaloneSignOut() {
+  try {
+    await signOut(auth);
+  } catch (err) {}
+  currentUser = null;
+  profileSyncedUid = null;
+  participantsData = [];
+  adminsData = [];
+  currentAccess = {
+    isSignedIn: false,
+    isAdmin: false,
+    isSuperAdmin: false,
+    label: 'Visitor',
+    email: '',
+    permissions: Object.assign({}, EMPTY_PERMS),
+  };
+  closeAdminConsole();
+  if (window.ephremAccountUI) {
+    window.ephremAccountUI.setStandaloneContext(currentAccess);
+    window.ephremAccountUI.setAdminStatus('Signed out.', true);
+  }
+}
+
+// Wire Admin Console controls
+const admOverlay = document.getElementById('adminConsoleOverlay');
+if (admOverlay) {
+  admOverlay.addEventListener('click', (ev) => {
+    if (ev.target === admOverlay) closeAdminConsole();
+  });
+}
+const admCloseBtn = document.getElementById('admCloseBtn');
+if (admCloseBtn) admCloseBtn.addEventListener('click', closeAdminConsole);
+const admSignOutBtn = document.getElementById('admSignOutBtn');
+if (admSignOutBtn) admSignOutBtn.addEventListener('click', handleStandaloneSignOut);
+const admRefreshBtn = document.getElementById('admRefreshBtn');
+if (admRefreshBtn) admRefreshBtn.addEventListener('click', refreshAdminData);
+const admTabP = document.getElementById('admTabParticipants');
+if (admTabP) admTabP.addEventListener('click', () => switchTab('participants'));
+const admTabA = document.getElementById('admTabAdmins');
+if (admTabA) admTabA.addEventListener('click', () => switchTab('admins'));
+const admSearch = document.getElementById('admSearchInput');
+if (admSearch) admSearch.addEventListener('input', renderParticipants);
+const admExport = document.getElementById('admExportCsvBtn');
+if (admExport) admExport.addEventListener('click', exportCsv);
+
+document.querySelectorAll('[data-adm-filter]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    activeFilter = btn.getAttribute('data-adm-filter') || 'all';
+    document.querySelectorAll('[data-adm-filter]').forEach((b) => b.classList.toggle('active', b === btn));
+    renderParticipants();
+  });
+});
+
+const admAddForm = document.getElementById('admAddAdminForm');
+if (admAddForm) {
+  admAddForm.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    if (!currentUser || !currentUser.email || !currentAccess.permissions.canAddAdmins) return;
+    const emailEl = document.getElementById('admNewEmail');
+    const labelEl = document.getElementById('admNewLabel');
+    const submitBtn = document.getElementById('admAddAdminSubmit');
+    const cleanEmail = normEmail(emailEl ? emailEl.value : '');
+    const label = clampNonEmpty(labelEl ? labelEl.value : '', 'Admin', 120);
+    if (!cleanEmail || !EMAIL_KEY_PATTERN.test(cleanEmail)) {
+      setBanner('Please enter a valid Google email address.', 'error');
+      return;
+    }
+    if (cleanEmail === SUPER_ADMIN_EMAIL) {
+      setBanner('This email is already the primary super admin.', 'error');
+      return;
+    }
+    const permissions = {
+      canViewUsers: Boolean(document.getElementById('admNewPermUsers')?.checked),
+      canViewQuizProgress: Boolean(document.getElementById('admNewPermProgress')?.checked),
+      canExportCsv: Boolean(document.getElementById('admNewPermCsv')?.checked),
+      canAddAdmins: Boolean(document.getElementById('admNewPermAdd')?.checked),
+      canEditPermissions: Boolean(document.getElementById('admNewPermEdit')?.checked),
+    };
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      const ref = doc(db, 'admins', cleanEmail);
+      const existingSnap = await getDoc(ref);
+      if (existingSnap.exists()) {
+        setBanner('This email is already listed as an admin. Edit their permissions below.', 'error');
+        return;
+      }
+      await setDoc(ref, {
+        email: cleanEmail,
+        label,
+        enabled: true,
+        permissions,
+        addedByEmail: normEmail(currentUser.email),
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+      if (emailEl) emailEl.value = '';
+      if (labelEl) labelEl.value = '';
+      setBanner('Added admin account ' + cleanEmail + '.', 'success');
+      await loadAdmins();
+      renderAdmins();
+    } catch (err) {
+      setBanner(err && err.message ? err.message : 'Could not add admin account.', 'error');
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
+}
+
+document.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Escape' && admOverlay && admOverlay.classList.contains('open')) {
+    closeAdminConsole();
+  }
+});
+
+// Keep account UI synced with persisted standalone Google session
+onAuthStateChanged(auth, async (user) => {
+  if (isEmbeddedInStudio()) return;
+  currentUser = user;
+  if (!user) {
+    profileSyncedUid = null;
+    currentAccess = {
+      isSignedIn: false,
+      isAdmin: false,
+      isSuperAdmin: false,
+      label: 'Visitor',
+      email: '',
+      permissions: Object.assign({}, EMPTY_PERMS),
+    };
+    if (window.ephremAccountUI) window.ephremAccountUI.setStandaloneContext(currentAccess);
+    return;
+  }
+  try {
+    if (profileSyncedUid !== user.uid) {
+      await upsertUserProfile(user);
+      profileSyncedUid = user.uid;
+      void hydrateUserMarks(user);
+    }
+    currentAccess = await resolveAdminAccess(user);
+  } catch (err) {
+    currentAccess = {
+      isSignedIn: true,
+      isAdmin: false,
+      isSuperAdmin: false,
+      label: 'Signed-in Learner',
+      email: user.email || '',
+      permissions: Object.assign({}, EMPTY_PERMS),
+    };
+  }
+  if (window.ephremAccountUI) {
+    window.ephremAccountUI.setStandaloneContext(currentAccess);
+  }
+});
+
+window.ephremStandaloneAuth = {
+  signIn: handleStandaloneSignIn,
+  signOut: handleStandaloneSignOut,
+  openAdminConsole,
+  closeAdminConsole,
+  saveVisitorProfileIfSignedIn,
+  saveExamMarkIfSignedIn,
+  getState: () => Object.assign({}, currentAccess),
+};
+</script>
 
 <button type="button" id="ephrem-global-theme-btn" data-ephrem-theme-toggle="true" aria-pressed="false" aria-label="Toggle dark mode"><svg class="ephrem-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg class="ephrem-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg><span class="ephrem-theme-label">Dark Mode</span></button>
 <div id="ephrem-opt3-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Option 3 · Psychology">
